@@ -78,22 +78,23 @@ interface SelfImprovementCaptureSession {
 
 const OPERATION_NAME_ATTEMPTS = new Set<string>();
 
-const SELF_IMPROVEMENT_BACKLOG_TERMS = [
+const SELF_IMPROVEMENT_BACKLOG_ANCHORS = [
   "self-improvement",
   "self improvement",
   "improvement capture",
   "self-improvement capture",
-  "hypothesis",
-  "baseline",
-  "metrics",
-  "evidence",
-  "human approval",
-  "approval gate",
-  "auto-merge",
-  "runtime mutation",
-  "executor mcp",
-  "fleet improvement",
+  "self improvement capture",
+  "fleet self-improvement",
+  "fleet improvement proposal",
 ];
+
+const SELF_IMPROVEMENT_PACKET_TERMS = {
+  hypothesis: "hypothesis",
+  baseline: "baseline",
+  metrics: ["metrics", "evidence"],
+  staging: ["fleet wiki staging", "fleet wiki entry", "fleet wiki queue", "staging"],
+  approval: ["human approval", "approval gate", "explicit approval"],
+};
 
 const {
   buildSystemPrompt,
@@ -431,8 +432,22 @@ async function collectSelfImprovementBacklog(cwd: string): Promise<Array<{
 
 function getSelfImprovementBacklogReason(value: string): string | null {
   const normalized = value.toLowerCase();
-  const term = SELF_IMPROVEMENT_BACKLOG_TERMS.find((candidate) => normalized.includes(candidate));
-  return term ? `matched "${term}"` : null;
+  const anchor = SELF_IMPROVEMENT_BACKLOG_ANCHORS.find((candidate) => normalized.includes(candidate));
+  if (anchor) return `matched explicit anchor "${anchor}"`;
+
+  if (hasCompleteSelfImprovementPacketShape(normalized)) {
+    return "matched complete capture packet shape";
+  }
+
+  return null;
+}
+
+function hasCompleteSelfImprovementPacketShape(value: string): boolean {
+  return value.includes(SELF_IMPROVEMENT_PACKET_TERMS.hypothesis)
+    && value.includes(SELF_IMPROVEMENT_PACKET_TERMS.baseline)
+    && SELF_IMPROVEMENT_PACKET_TERMS.metrics.some((term) => value.includes(term))
+    && SELF_IMPROVEMENT_PACKET_TERMS.staging.some((term) => value.includes(term))
+    && SELF_IMPROVEMENT_PACKET_TERMS.approval.some((term) => value.includes(term));
 }
 
 function persistDirectChatIfEmpty(ctx: ExtensionContext): void {

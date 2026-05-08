@@ -75,6 +75,12 @@ describe("admiral capture command", () => {
       target: "wiki/ordinary-alpha.md",
       body: "A regular project note without matching terms.",
     });
+    await seedPatch(root, {
+      id: "generic-evidence-alpha",
+      summary: "Fleet Wiki evidence baseline",
+      target: "wiki/generic-evidence-alpha.md",
+      body: "Baseline observations and evidence for a normal Fleet Wiki entry.",
+    });
     const registerCommand = vi.fn();
     const notify = vi.fn();
 
@@ -95,8 +101,39 @@ describe("admiral capture command", () => {
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-improvement capture proposal"), "info");
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("wiki/self-improvement-alpha.md"), "info");
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("pending"), "info");
-    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched \"self-improvement\""), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched explicit anchor \"self-improvement\""), "info");
     expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("ordinary-alpha"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("generic-evidence-alpha"), "info");
+
+    expect((await listQueue(resolveMemoryPaths(root))).map((item) => item.meta.status)).toEqual(["pending", "pending", "pending"]);
+  });
+
+  it("includes a complete capture verification packet without an explicit anchor", async () => {
+    const root = await makeTempRoot();
+    const matchedId = await seedPatch(root, {
+      id: "capture-packet-alpha",
+      summary: "Capture verification packet",
+      target: "wiki/capture-packet-alpha.md",
+      body: "Hypothesis: improve routing. Baseline: current results vary. Metrics / Evidence: compare review misses. Fleet Wiki staging: queue this proposal. Human approval gate: require explicit approval.",
+    });
+    await seedPatch(root, {
+      id: "generic-baseline-beta",
+      summary: "Baseline and evidence report",
+      target: "wiki/generic-baseline-beta.md",
+      body: "Baseline and evidence are recorded for ordinary project documentation.",
+    });
+    const registerCommand = vi.fn();
+    const notify = vi.fn();
+
+    registerFleetPiCommands({ registerCommand, sendUserMessage: vi.fn() } as any);
+
+    const backlogCall = registerCommand.mock.calls.find(([name]) => name === "fleet:admiral:backlog");
+    await backlogCall![1].handler([], makeContext([], { cwd: root, notify }));
+
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-Improvement backlog (1, inferred):"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining(matchedId), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched complete capture packet shape"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("generic-baseline-beta"), "info");
 
     expect((await listQueue(resolveMemoryPaths(root))).map((item) => item.meta.status)).toEqual(["pending", "pending"]);
   });

@@ -4,7 +4,7 @@ import {
 import { stopMcpServer } from "../admiral/_shared/mcp.js";
 import { initStore } from "../admiral/store/fleet-store.js";
 import { initRuntime as initAgentSessionRuntime } from "../admiral/agent/internal/session-runtime.js";
-import { setFleetCoreBootMode } from "../runtime-flags.js";
+import { setFleetCoreBootMode, setSelfImprovementCaptureEnabled } from "../runtime-flags.js";
 import {
   createFleetAdmiralServices,
   type FleetAdmiralServices,
@@ -30,6 +30,7 @@ export type { FleetMetaphorServices } from "./metaphor-services.js";
 export interface FleetCoreRuntimeOptions {
   readonly dataDir: string;
   readonly bootMode?: "dev" | "normal";
+  readonly selfImprovementCapture?: boolean;
 }
 
 export interface FleetCoreRuntimeContext {
@@ -45,6 +46,7 @@ export function createFleetCoreRuntime(
 ): FleetCoreRuntimeContext {
   const infra = createFleetInfraServices();
   setFleetCoreBootMode(options.bootMode ?? "normal");
+  setSelfImprovementCaptureEnabled(options.selfImprovementCapture === true);
   if (options.dataDir === infra.dataDir.getFleetDataDir()) {
     infra.dataDir.migrateLegacyFleetDataDir(options.dataDir);
   }
@@ -63,6 +65,7 @@ export function createFleetCoreRuntime(
     async shutdown() {
       await stopMcpServer();
       infra.settings.resetSettingsService(settings);
+      setSelfImprovementCaptureEnabled(false);
       resetServiceStatus();
     },
   };

@@ -7,13 +7,16 @@
 
 import type { StandingOrder } from "./types.js";
 
+import { isSelfImprovementCaptureEnabled } from "../../../runtime-flags.js";
 import { CARRIER_OPERATIONS_POLICY } from "./carrier-operations-policy.js";
 import { DEEP_DIVE } from "./deep-dive.js";
 import { RESULT_INTEGRITY } from "./result-integrity.js";
+import { SELF_IMPROVEMENT_CAPTURE } from "./self-improvement-capture.js";
 
 export * from "./deep-dive.js";
 export * from "./carrier-operations-policy.js";
 export * from "./result-integrity.js";
+export * from "./self-improvement-capture.js";
 export * from "./types.js";
 
 // ─────────────────────────────────────────────────────────
@@ -25,6 +28,7 @@ const STANDING_ORDERS: readonly StandingOrder[] = [
   CARRIER_OPERATIONS_POLICY,
   DEEP_DIVE,
   RESULT_INTEGRITY,
+  SELF_IMPROVEMENT_CAPTURE,
 ];
 
 // ─────────────────────────────────────────────────────────
@@ -33,5 +37,6 @@ const STANDING_ORDERS: readonly StandingOrder[] = [
 
 /** 등록된 모든 Standing Order를 주입 순서대로 반환한다. */
 export function getAllStandingOrders(): readonly StandingOrder[] {
-  return STANDING_ORDERS;
+  if (isSelfImprovementCaptureEnabled()) return STANDING_ORDERS;
+  return STANDING_ORDERS.filter((order) => order.id !== SELF_IMPROVEMENT_CAPTURE.id);
 }

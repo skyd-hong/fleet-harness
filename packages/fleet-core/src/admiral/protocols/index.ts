@@ -8,13 +8,19 @@
 import type { AdmiralProtocol } from "./types.js";
 
 import { getSettingsService } from "../../infra/settings/runtime.js";
+import { buildCompletionReportRequestPrompt } from "./completion-report.js";
 import { FLEET_ACTION } from "./fleet-action.js";
+import { buildSelfImprovementCaptureDirective } from "./self-improvement-capture.js";
 import * as standingOrders from "./standing-orders/index.js";
 export { standingOrders };
 export {
   buildCompletionReportRequestPrompt,
   COMPLETION_REPORT_REQUEST_PROMPT,
 } from "./completion-report.js";
+export {
+  buildSelfImprovementCaptureDirective,
+  SELF_IMPROVEMENT_CAPTURE_DIRECTIVE,
+} from "./self-improvement-capture.js";
 
 // ─────────────────────────────────────────────────────────
 // 타입
@@ -40,6 +46,8 @@ const DEFAULT_ACTIVE_PROTOCOL_ID = "fleet-action";
 
 export const protocols = {
   standingOrders,
+  buildCompletionReportRequestPrompt,
+  buildSelfImprovementCaptureDirective,
   getAllProtocols,
   getActiveProtocol,
   setActiveProtocol,

@@ -13,7 +13,7 @@ Pi-specific capabilities are organized into domain-mirroring adapters under `src
 - **shell**: Host shell surfaces (HUD, Welcome UI, Overlays) and shortcut registration
 
 ### Lean Services (Single Files)
-- **fleet**: Core Fleet state and event adapters
+- **fleet**: Core Fleet state and event adapters. Registers `fleet:admiral:capture` for self-improvement capture.
 - **metaphor**: Worldview and directive refinement wiring
 - **job**: Fleet carrier job lifecycle and status tracking
 - **settings**: Fleet-to-Pi settings synchronization

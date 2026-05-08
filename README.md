@@ -72,6 +72,14 @@ Fleet Harness does not wrap APIs or run proxies — it orchestrates **native fro
 
 Every carrier runs in parallel under a single command structure, with unified progress tracking so you always know the status of the entire fleet. Fine-tune each carrier independently — select models, set reasoning levels, and adjust parameters without leaving the fleet interface. Fleet Action provides the autonomous operating framework for routing, delegation, review, and documentation.
 
+### Admiral Workflow
+
+Fleet Action provides the autonomous operating framework for routing, delegation, review, and documentation.
+
+- **Protocols** — Deterministic workflows like Fleet Action (Alt+1) that guide the Admiral's planning and synthesis phases.
+- **Standing Orders** — Cross-cutting prompt policies (Carrier Operations Policy, Deep Dive) that are active across protocols; experimental orders can be gated.
+- **Self-Improvement Capture** — An approval-gated verification loop that captures process/prompt improvement ideas as staged proposals before implementation. Invoke manually via `fleet:admiral:capture`; automatic capture doctrine is experimental-gated.
+
 ### Fleet Bridge
 
 <img src=".github/hud.png" alt="Fleet Bridge HUD" width="100%" />

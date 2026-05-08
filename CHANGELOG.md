@@ -5,6 +5,12 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+### Added
+- **Self-Improvement Capture Standing Order** — A new cross-cutting mechanism that captures improvement hypotheses for Fleet processes, prompts, and behaviors as staged proposals. It enforces a prompt-only verification loop with required hypothesis, baseline, and evidence recording.
+- **`fleet:admiral:capture` slash command** — New command to manually trigger the Self-Improvement Capture directive for the current session.
+- **`FLEET_SELF_IMPROVEMENT_CAPTURE` env gate** — Automatic injection of the Self-Improvement Capture doctrine can be enabled globally via environment variable.
+- **Runtime flag lifecycle management** — The `selfImprovementCapture` runtime flag is now reset during shutdown to ensure clean state transitions between sessions.
+
 ## [0.13.4] - 2026-05-07
 
 Release v0.13.4

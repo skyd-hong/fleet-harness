@@ -1,0 +1,170 @@
+import { mkdtemp, rm } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { enqueuePatch, listQueue, parsePatch, resolveMemoryPaths } from "@sbluemin/fleet-wiki";
+
+import { registerFleetPiCommands } from "../../src/fleet.js";
+
+const cleanupPaths: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(cleanupPaths.splice(0).map((target) => rm(target, { recursive: true, force: true })));
+});
+
+describe("admiral capture command", () => {
+  it("registers fleet:admiral:capture and dispatches a follow-up directive with session context", async () => {
+    const registerCommand = vi.fn();
+    const sendUserMessage = vi.fn();
+    const notify = vi.fn();
+
+    registerFleetPiCommands({ registerCommand, sendUserMessage } as any);
+
+    const captureCall = registerCommand.mock.calls.find(([name]) => name === "fleet:admiral:capture");
+    expect(captureCall).toBeDefined();
+    expect(captureCall![1]).toEqual(expect.objectContaining({
+      description: "Self-Improvement Capture 요청",
+    }));
+
+    await captureCall![1].handler([], makeContext([
+      {
+        type: "message",
+        message: { role: "user", content: [{ type: "text", text: "Capture this improvement." }] },
+      },
+    ], { notify }));
+
+    expect(sendUserMessage).toHaveBeenCalledTimes(1);
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Run Self-Improvement Capture"), {
+      deliverAs: "followUp",
+    });
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("widen executor MCP access"), {
+      deliverAs: "followUp",
+    });
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Current branch: `branch-1`"), {
+      deliverAs: "followUp",
+    });
+    expect(notify).toHaveBeenCalledWith("Self-Improvement Capture 지시를 Admiral 후속 턴에 전달했습니다.", "info");
+  });
+
+  it("does not dispatch when the current branch has no usable history", async () => {
+    const registerCommand = vi.fn();
+    const sendUserMessage = vi.fn();
+    const notify = vi.fn();
+
+    registerFleetPiCommands({ registerCommand, sendUserMessage } as any);
+
+    const captureCall = registerCommand.mock.calls.find(([name]) => name === "fleet:admiral:capture");
+    await captureCall![1].handler([], makeContext([], { notify }));
+
+    expect(sendUserMessage).not.toHaveBeenCalled();
+    expect(notify).toHaveBeenCalledWith("현재 세션에서 캡처할 대화/작업 이력이 없어 Self-Improvement Capture를 시작할 수 없습니다.", "warning");
+  });
+
+  it("registers fleet:admiral:backlog and renders inferred self-improvement queue matches read-only", async () => {
+    const root = await makeTempRoot();
+    const matchedId = await seedPatch(root, {
+      id: "self-improvement-alpha",
+      summary: "Self-improvement capture proposal",
+      target: "wiki/self-improvement-alpha.md",
+      body: "Hypothesis: improve Fleet capture. Baseline and metrics need review.",
+    });
+    await seedPatch(root, {
+      id: "ordinary-alpha",
+      summary: "Ordinary project note",
+      target: "wiki/ordinary-alpha.md",
+      body: "A regular project note without matching terms.",
+    });
+    const registerCommand = vi.fn();
+    const notify = vi.fn();
+
+    registerFleetPiCommands({ registerCommand, sendUserMessage: vi.fn() } as any);
+
+    const backlogCall = registerCommand.mock.calls.find(([name]) => name === "fleet:admiral:backlog");
+    expect(backlogCall).toBeDefined();
+    expect(backlogCall![1]).toEqual(expect.objectContaining({
+      description: "Self-Improvement Capture backlog 보기",
+    }));
+
+    await backlogCall![1].handler([], makeContext([], { cwd: root, notify }));
+
+    expect(notify).toHaveBeenCalledTimes(1);
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-Improvement backlog (1, inferred):"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("[inferred]"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining(matchedId), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-improvement capture proposal"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("wiki/self-improvement-alpha.md"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("pending"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched \"self-improvement\""), "info");
+    expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("ordinary-alpha"), "info");
+
+    expect((await listQueue(resolveMemoryPaths(root))).map((item) => item.meta.status)).toEqual(["pending", "pending"]);
+  });
+
+  it("reports an empty inferred self-improvement backlog without mutating the queue", async () => {
+    const root = await makeTempRoot();
+    await seedPatch(root, {
+      id: "ordinary-beta",
+      summary: "Ordinary project note",
+      target: "wiki/ordinary-beta.md",
+      body: "A regular project note without matching terms.",
+    });
+    const registerCommand = vi.fn();
+    const notify = vi.fn();
+
+    registerFleetPiCommands({ registerCommand, sendUserMessage: vi.fn() } as any);
+
+    const backlogCall = registerCommand.mock.calls.find(([name]) => name === "fleet:admiral:backlog");
+    await backlogCall![1].handler([], makeContext([], { cwd: root, notify }));
+
+    expect(notify).toHaveBeenCalledWith("Self-Improvement backlog: inferred matches 없음 (pending Fleet Wiki queue 기준)", "info");
+    expect((await listQueue(resolveMemoryPaths(root))).map((item) => item.meta.status)).toEqual(["pending"]);
+  });
+});
+
+function makeContext(
+  branchEvents: any[],
+  overrides: {
+    cwd?: string;
+    notify?: ReturnType<typeof vi.fn>;
+  } = {},
+): any {
+  const branch = [...branchEvents];
+  return {
+    cwd: overrides.cwd ?? process.cwd(),
+    sessionManager: {
+      getBranch: () => branch,
+      getSessionId: () => "branch-1",
+    },
+    ui: {
+      notify: overrides.notify ?? vi.fn(),
+    },
+  };
+}
+
+async function seedPatch(
+  root: string,
+  input: {
+    id: string;
+    summary: string;
+    target: string;
+    body: string;
+  },
+): Promise<string> {
+  const paths = resolveMemoryPaths(root);
+  const patch = await parsePatch(`---
+op: "create_wiki"
+target: "${input.target}"
+summary: "${input.summary}"
+proposer: "test"
+created: "2026-04-26T00:00:00.000Z"
+---
+{"id":"${input.id}","title":"${input.id}","tags":[],"created":"2026-04-26T00:00:00.000Z","updated":"2026-04-26T00:00:00.000Z","version":1,"body":"${input.body}"}`);
+  return enqueuePatch(patch, paths);
+}
+
+async function makeTempRoot(): Promise<string> {
+  const root = await mkdtemp(path.join(os.tmpdir(), "fleet-admiral-backlog-"));
+  cleanupPaths.push(root);
+  return root;
+}

@@ -199,11 +199,12 @@ each wrapped in a `<fleet section="...">` XML block. The order matches the actua
 │     ★ Full catalog embedded. Active protocol chosen by runtime tag. │
 │                                                                     │
 │  6. <fleet section="standing-orders">                               │
-│     Condition: always (≥1 order)                                    │
-│     Content:  getAllStandingOrders() — 3 items always present       │
-│     Source:   protocols/standing-orders/index.ts:24-28              │
-│     ★ Standing Orders are always embedded and apply under the       │
-│       current Fleet Action protocol.                                │
+│     Condition: always (≥1 active order)                             │
+│     Content:  getAllStandingOrders() — active orders, in order      │
+│     Source:   protocols/standing-orders/index.ts                    │
+│     ★ Active Standing Orders are embedded and apply under the       │
+│       current Fleet Action protocol. Experimental orders may be     │
+│       omitted unless their runtime/env gate is enabled.             │
 │                                                                     │
 │  7. <fleet section="tool-guide" tool="{id}">                        │
 │     Condition: one block per registered AgentToolSpec               │

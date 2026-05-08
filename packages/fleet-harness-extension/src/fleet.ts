@@ -11,6 +11,7 @@ import {
   metaphor,
   type FleetCoreRuntimeContext,
 } from "@sbluemin/fleet-core";
+import { listQueue, resolveMemoryPaths, showQueue } from "@sbluemin/fleet-wiki";
 import { bootBridge, ensureBridgeKeybinds } from "./bridge/handler.js";
 import { syncModelConfig } from "./panel/config.js";
 import { completeSimple } from "./provider.js";
@@ -71,7 +72,28 @@ interface PiServiceStatusContextLike {
   };
 }
 
+interface SelfImprovementCaptureSession {
+  branchId: string;
+}
+
 const OPERATION_NAME_ATTEMPTS = new Set<string>();
+
+const SELF_IMPROVEMENT_BACKLOG_TERMS = [
+  "self-improvement",
+  "self improvement",
+  "improvement capture",
+  "self-improvement capture",
+  "hypothesis",
+  "baseline",
+  "metrics",
+  "evidence",
+  "human approval",
+  "approval gate",
+  "auto-merge",
+  "runtime mutation",
+  "executor mcp",
+  "fleet improvement",
+];
 
 const {
   buildSystemPrompt,
@@ -152,7 +174,11 @@ export function resolveFleetDataDir(): string {
 
 export function initializeFleetRuntime(dataDir: string, pi?: ExtensionAPI): void {
   void pi;
-  fleetRuntime = createFleetCoreRuntime({ dataDir, bootMode: bootConfig?.dev ? "dev" : "normal" });
+  fleetRuntime = createFleetCoreRuntime({
+    dataDir,
+    bootMode: bootConfig?.dev ? "dev" : "normal",
+    selfImprovementCapture: bootConfig?.experimental === true,
+  });
 }
 
 export function getFleetRuntime(): FleetCoreRuntimeContext {
@@ -249,6 +275,38 @@ export function registerFleetPiCommands(pi: ExtensionAPI): void {
     },
   });
 
+  pi.registerCommand("fleet:admiral:capture", {
+    description: "Self-Improvement Capture 요청",
+    handler: async (_args, ctx) => {
+      const session = collectSelfImprovementCaptureSession(ctx);
+      if (!session) {
+        ctx.ui.notify("현재 세션에서 캡처할 대화/작업 이력이 없어 Self-Improvement Capture를 시작할 수 없습니다.", "warning");
+        return;
+      }
+      if (typeof pi.sendUserMessage !== "function") {
+        throw new Error("fleet:admiral:capture requires PI sendUserMessage support");
+      }
+      pi.sendUserMessage(admiral.protocols.buildSelfImprovementCaptureDirective({ session }), { deliverAs: "followUp" });
+      ctx.ui.notify("Self-Improvement Capture 지시를 Admiral 후속 턴에 전달했습니다.", "info");
+    },
+  });
+
+  pi.registerCommand("fleet:admiral:backlog", {
+    description: "Self-Improvement Capture backlog 보기",
+    handler: async (_args, ctx) => {
+      const backlog = await collectSelfImprovementBacklog(ctx.cwd);
+      if (backlog.length === 0) {
+        ctx.ui.notify("Self-Improvement backlog: inferred matches 없음 (pending Fleet Wiki queue 기준)", "info");
+        return;
+      }
+
+      const lines = backlog.map((item) => (
+        `[inferred] ${item.id} · ${item.summary} · ${item.target} · ${item.status} · reason: ${item.reason}`
+      ));
+      ctx.ui.notify(`Self-Improvement backlog (${backlog.length}, inferred):\n${lines.join("\n")}`, "info");
+    },
+  });
+
   pi.registerCommand("fleet:jobs:settings", {
     description: "Carrier Jobs 설정 (verbose, delivery mode)",
     handler: async (_args, ctx) => {
@@ -310,6 +368,71 @@ function registerProtocolKeybinds(): void {
       },
     });
   }
+}
+
+function collectSelfImprovementCaptureSession(ctx: ExtensionCommandContext): SelfImprovementCaptureSession | null {
+  const sessionEvents = (ctx.sessionManager?.getBranch?.() ?? []) as any[];
+
+  for (const event of sessionEvents) {
+    if (event.type === "message") {
+      const content = stringifyMessageContent(event.message?.content);
+      if (content) return { branchId: getCaptureBranchId(ctx) };
+      continue;
+    }
+
+    if (event.type === "tool_call" || event.type === "tool_result") {
+      return { branchId: getCaptureBranchId(ctx) };
+    }
+  }
+
+  return null;
+}
+
+function getCaptureBranchId(ctx: ExtensionCommandContext): string {
+  const sessionId = ctx.sessionManager?.getSessionId?.();
+  return typeof sessionId === "string" && sessionId.trim().length > 0 ? sessionId.trim() : "current-session";
+}
+
+async function collectSelfImprovementBacklog(cwd: string): Promise<Array<{
+  id: string;
+  summary: string;
+  target: string;
+  status: string;
+  reason: string;
+}>> {
+  const paths = resolveMemoryPaths(cwd);
+  const items = await listQueue(paths);
+  const backlog: Array<{ id: string; summary: string; target: string; status: string; reason: string }> = [];
+
+  for (const item of items) {
+    if (item.meta.status !== "pending") continue;
+    const detail = await showQueue(item.id, paths);
+    const haystack = [
+      detail.patch.frontmatter.summary,
+      detail.patch.frontmatter.target,
+      detail.patch.body,
+      detail.meta.reason ?? "",
+      ...(detail.meta.warnings ?? []),
+    ].join("\n");
+
+    const reason = getSelfImprovementBacklogReason(haystack);
+    if (!reason) continue;
+    backlog.push({
+      id: item.id,
+      summary: detail.patch.frontmatter.summary,
+      target: detail.patch.frontmatter.target,
+      status: detail.meta.status,
+      reason,
+    });
+  }
+
+  return backlog;
+}
+
+function getSelfImprovementBacklogReason(value: string): string | null {
+  const normalized = value.toLowerCase();
+  const term = SELF_IMPROVEMENT_BACKLOG_TERMS.find((candidate) => normalized.includes(candidate));
+  return term ? `matched "${term}"` : null;
 }
 
 function persistDirectChatIfEmpty(ctx: ExtensionContext): void {
@@ -454,6 +577,27 @@ function extractMessageText(message: any): string | null {
     .join("\n")
     .trim();
   return text || null;
+}
+
+function stringifyMessageContent(content: unknown): string {
+  if (typeof content === "string") {
+    return content.trim();
+  }
+  if (!Array.isArray(content)) {
+    return "";
+  }
+
+  const chunks = content
+    .map((item) => {
+      if (!item || typeof item !== "object") return "";
+      if ("type" in item && (item as { type?: unknown }).type === "text") {
+        return typeof (item as { text?: unknown }).text === "string" ? (item as { text: string }).text : "";
+      }
+      return "";
+    })
+    .filter((value) => value.trim().length > 0);
+
+  return chunks.join("\n").trim();
 }
 
 function resolveOperationNameModel(ctx: ExtensionContext): Model<Api> | null {

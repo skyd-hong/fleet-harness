@@ -125,14 +125,15 @@ The Admiral extension implements a modular prompt policy system that governs how
 
 | Concept | Definition | Scope |
 |---------|------------|-------|
-| **Standing Orders** | Cross-cutting mechanisms always injected into the system prompt. | Global — applies to all sessions and protocols. |
+| **Standing Orders** | Cross-cutting mechanisms injected into the system prompt when active; some experimental orders are env/runtime gated. | Global — applies to all sessions and protocols. |
 | **Protocols** | Mutually exclusive workflows that define the current operational mode. | Session-specific — exactly one protocol is always active. |
 
 ### Standing Orders
 
 - **Carrier Operations Policy**: Defines how and when PI should delegate tasks to carriers.
 - **Deep Dive**: Strategy for recursive investigation and root-cause analysis.
-- **Always Active**: These are injected into every agent start sequence regardless of the selected protocol.
+- **Self-Improvement Capture**: Prompt-only verification loop for capturing Fleet process/prompt improvement ideas. Automatic injection is experimental-gated; manual capture is available through `fleet:admiral:capture`.
+- **Always Active**: Active standing orders are injected into every agent start sequence regardless of the selected protocol.
 
 ### Protocols
 
@@ -148,7 +149,7 @@ The Admiral extension implements a modular prompt policy system that governs how
 System Prompt
   + [Boot] Initial Slate (FLEET_HARNESS_DEV=1 시 RISEN 개발 컨텍스트, 그 외 빈 문자열)
   + [Toggle] Worldview (via fleet:metaphor:settings)
-  + [Always] Standing Orders (Carrier Operations Policy + Deep Dive + ...)
+  + [Always] Active Standing Orders (Carrier Operations Policy + Deep Dive + env-gated orders when enabled)
   + [Always] Active Protocol (Fleet Action Protocol, etc.)
   + [Always] request_directive guide
 ```
@@ -289,7 +290,7 @@ Each feature area maps to exactly one command domain. Use the domain below regar
 |-----------|--------|-----------|
 | `fleet` agent orchestration surfaces | `agent` | Sub-agent orchestration features |
 | `fleet-wiki` surfaces | `wiki` | Fleet Wiki store, patch queue, ingest |
-| Admiral protocol and doctrine surfaces | `admiral` | Host-agent prompt policy, protocols, and operational doctrine |
+| Admiral protocol, doctrine, and self-improvement surfaces | `admiral` | Host-agent prompt policy, protocols, operational doctrine, and `fleet:admiral:capture` (self-improvement capture) |
 | Detached carrier job surfaces | `jobs` | Detached carrier job rendering and verbose toggle |
 | Metaphor/persona/worldview surfaces | `metaphor` | Naval Fleet persona prompts, worldview management, and shared metaphor controls |
 | Carrier registration surfaces | `carrier` | Individual carrier registration and configuration |

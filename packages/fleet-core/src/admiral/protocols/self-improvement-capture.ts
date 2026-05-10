@@ -26,7 +26,7 @@ Required packet:
 1. Hypothesis — the proposed Fleet improvement and expected behavior change.
 2. Baseline — the current behavior, prompt, workflow, or evidence that motivates the improvement.
 3. Metrics / Evidence — the observation, test, review result, or user-visible outcome that would prove the improvement helped.
-4. Fleet Wiki staging — a proposed Fleet Wiki staging entry or exact queue recommendation; staging is not approval.
+4. Fleet Wiki staging — a proposed Fleet Wiki staging entry or exact queue recommendation. If a Fleet Wiki entry is proposed, include the structured tag \`self-improvement\` in its tags/metadata. Staging is not approval.
 5. Human approval gate — the explicit approval needed before implementation, merge, release, or activation.`;
 
 // ─────────────────────────────────────────────────────────

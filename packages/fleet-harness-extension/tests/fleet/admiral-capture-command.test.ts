@@ -61,13 +61,14 @@ describe("admiral capture command", () => {
     expect(notify).toHaveBeenCalledWith("현재 세션에서 캡처할 대화/작업 이력이 없어 Self-Improvement Capture를 시작할 수 없습니다.", "warning");
   });
 
-  it("registers fleet:admiral:backlog and renders inferred self-improvement queue matches read-only", async () => {
+  it("registers fleet:admiral:backlog and renders tag-only inferred self-improvement queue matches read-only", async () => {
     const root = await makeTempRoot();
     const matchedId = await seedPatch(root, {
-      id: "self-improvement-alpha",
-      summary: "Self-improvement capture proposal",
-      target: "wiki/self-improvement-alpha.md",
-      body: "Hypothesis: improve Fleet capture. Baseline and metrics need review.",
+      id: "tagged-alpha",
+      summary: "Capture proposal",
+      target: "wiki/tagged-alpha.md",
+      tags: ["self-improvement"],
+      body: "Queued proposal pending review.",
     });
     await seedPatch(root, {
       id: "ordinary-alpha",
@@ -98,10 +99,10 @@ describe("admiral capture command", () => {
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-Improvement backlog (1, inferred):"), "info");
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("[inferred]"), "info");
     expect(notify).toHaveBeenCalledWith(expect.stringContaining(matchedId), "info");
-    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-improvement capture proposal"), "info");
-    expect(notify).toHaveBeenCalledWith(expect.stringContaining("wiki/self-improvement-alpha.md"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Capture proposal"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("wiki/tagged-alpha.md"), "info");
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("pending"), "info");
-    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched explicit anchor \"self-improvement\""), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched structured tag \"self-improvement\""), "info");
     expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("ordinary-alpha"), "info");
     expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("generic-evidence-alpha"), "info");
 
@@ -134,6 +135,42 @@ describe("admiral capture command", () => {
     expect(notify).toHaveBeenCalledWith(expect.stringContaining(matchedId), "info");
     expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched complete capture packet shape"), "info");
     expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("generic-baseline-beta"), "info");
+
+    expect((await listQueue(resolveMemoryPaths(root))).map((item) => item.meta.status)).toEqual(["pending", "pending"]);
+  });
+
+  it("includes a structured metadata-anchor backlog item without a self-improvement tag", async () => {
+    const root = await makeTempRoot();
+    const matchedId = await seedPatch(root, {
+      id: "metadata-anchor-alpha",
+      summary: "Fleet improvement proposal",
+      target: "wiki/metadata-anchor-alpha.md",
+      title: "Backlog candidate",
+      aliases: ["capture backlog candidate"],
+      tags: [],
+      body: "Queued proposal pending review.",
+    });
+    await seedPatch(root, {
+      id: "ordinary-metadata-alpha",
+      summary: "Ordinary proposal",
+      target: "wiki/ordinary-metadata-alpha.md",
+      title: "Routine backlog candidate",
+      aliases: ["regular backlog candidate"],
+      tags: [],
+      body: "Queued proposal pending review.",
+    });
+    const registerCommand = vi.fn();
+    const notify = vi.fn();
+
+    registerFleetPiCommands({ registerCommand, sendUserMessage: vi.fn() } as any);
+
+    const backlogCall = registerCommand.mock.calls.find(([name]) => name === "fleet:admiral:backlog");
+    await backlogCall![1].handler([], makeContext([], { cwd: root, notify }));
+
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("Self-Improvement backlog (1, inferred):"), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining(matchedId), "info");
+    expect(notify).toHaveBeenCalledWith(expect.stringContaining("reason: matched structured metadata anchor \"fleet improvement proposal\""), "info");
+    expect(notify).toHaveBeenCalledWith(expect.not.stringContaining("ordinary-metadata-alpha"), "info");
 
     expect((await listQueue(resolveMemoryPaths(root))).map((item) => item.meta.status)).toEqual(["pending", "pending"]);
   });
@@ -185,10 +222,23 @@ async function seedPatch(
     id: string;
     summary: string;
     target: string;
+    title?: string;
+    aliases?: string[];
+    tags?: string[];
     body: string;
   },
 ): Promise<string> {
   const paths = resolveMemoryPaths(root);
+  const body = JSON.stringify({
+    id: input.id,
+    title: input.title ?? input.id,
+    tags: input.tags ?? [],
+    created: "2026-04-26T00:00:00.000Z",
+    updated: "2026-04-26T00:00:00.000Z",
+    version: 1,
+    ...(input.aliases ? { aliases: input.aliases } : {}),
+    body: input.body,
+  });
   const patch = await parsePatch(`---
 op: "create_wiki"
 target: "${input.target}"
@@ -196,7 +246,7 @@ summary: "${input.summary}"
 proposer: "test"
 created: "2026-04-26T00:00:00.000Z"
 ---
-{"id":"${input.id}","title":"${input.id}","tags":[],"created":"2026-04-26T00:00:00.000Z","updated":"2026-04-26T00:00:00.000Z","version":1,"body":"${input.body}"}`);
+${body}`);
   return enqueuePatch(patch, paths);
 }
 

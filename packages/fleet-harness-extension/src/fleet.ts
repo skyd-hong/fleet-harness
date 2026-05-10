@@ -88,6 +88,11 @@ const SELF_IMPROVEMENT_BACKLOG_ANCHORS = [
   "fleet improvement proposal",
 ];
 
+const SELF_IMPROVEMENT_TAGS = [
+  "self-improvement",
+  "self improvement",
+];
+
 const SELF_IMPROVEMENT_PACKET_TERMS = {
   hypothesis: "hypothesis",
   baseline: "baseline",
@@ -408,15 +413,15 @@ async function collectSelfImprovementBacklog(cwd: string): Promise<Array<{
   for (const item of items) {
     if (item.meta.status !== "pending") continue;
     const detail = await showQueue(item.id, paths);
-    const haystack = [
-      detail.patch.frontmatter.summary,
-      detail.patch.frontmatter.target,
-      detail.patch.body,
-      detail.meta.reason ?? "",
-      ...(detail.meta.warnings ?? []),
-    ].join("\n");
-
-    const reason = getSelfImprovementBacklogReason(haystack);
+    const reason = getSelfImprovementBacklogReason({
+      body: detail.patch.body,
+      metaText: [
+        detail.patch.frontmatter.summary,
+        detail.patch.frontmatter.target,
+        detail.meta.reason ?? "",
+        ...(detail.meta.warnings ?? []),
+      ].join("\n"),
+    });
     if (!reason) continue;
     backlog.push({
       id: item.id,
@@ -430,16 +435,46 @@ async function collectSelfImprovementBacklog(cwd: string): Promise<Array<{
   return backlog;
 }
 
-function getSelfImprovementBacklogReason(value: string): string | null {
-  const normalized = value.toLowerCase();
-  const anchor = SELF_IMPROVEMENT_BACKLOG_ANCHORS.find((candidate) => normalized.includes(candidate));
-  if (anchor) return `matched explicit anchor "${anchor}"`;
+function getSelfImprovementBacklogReason(input: {
+  body: string;
+  metaText: string;
+}): string | null {
+  const metadataReason = getStructuredSelfImprovementReason(input.body, input.metaText);
+  if (metadataReason) return metadataReason;
 
-  if (hasCompleteSelfImprovementPacketShape(normalized)) {
+  if (hasCompleteSelfImprovementPacketShape(input.body.toLowerCase())) {
     return "matched complete capture packet shape";
   }
 
   return null;
+}
+
+function getStructuredSelfImprovementReason(body: string, metaText: string): string | null {
+  const entry = parsePatchBodyRecord(body);
+  const tags = Array.isArray(entry?.tags)
+    ? entry.tags.filter((tag): tag is string => typeof tag === "string")
+    : [];
+  const tag = tags.find((candidate) => SELF_IMPROVEMENT_TAGS.includes(candidate.trim().toLowerCase()));
+  if (tag) return `matched structured tag "${tag}"`;
+
+  const metadata = [
+    metaText,
+    typeof entry?.title === "string" ? entry.title : "",
+    ...(Array.isArray(entry?.aliases) ? entry.aliases.filter((alias): alias is string => typeof alias === "string") : []),
+  ].join("\n").toLowerCase();
+  const anchor = SELF_IMPROVEMENT_BACKLOG_ANCHORS.find((candidate) => metadata.includes(candidate));
+  return anchor ? `matched structured metadata anchor "${anchor}"` : null;
+}
+
+function parsePatchBodyRecord(body: string): Record<string, unknown> | null {
+  try {
+    const parsed = JSON.parse(body) as unknown;
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed as Record<string, unknown>
+      : null;
+  } catch {
+    return null;
+  }
 }
 
 function hasCompleteSelfImprovementPacketShape(value: string): boolean {

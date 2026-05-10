@@ -25,7 +25,7 @@ Before proposing implementation, record the idea as a verification packet:
 1. **Hypothesis** — State the proposed improvement and the expected behavioral change.
 2. **Baseline** — Document the current behavior, prompt, workflow, or evidence that makes the improvement necessary.
 3. **Metrics / Evidence** — Define what observation, test, review result, or user-visible outcome would prove the improvement helped.
-4. **Fleet Wiki staging** — Prepare a Fleet Wiki staging proposal in the response, or explicitly tell the Admiral of the Navy (대원수) what Fleet Wiki entry should be queued. Do not write Fleet Wiki files during capture. Do not treat staging as approval.
+4. **Fleet Wiki staging** — Prepare a Fleet Wiki staging proposal in the response, or explicitly tell the Admiral of the Navy (대원수) what Fleet Wiki entry should be queued. If proposing a Fleet Wiki entry, include the structured tag \`self-improvement\` in its tags/metadata. Do not write Fleet Wiki files during capture. Do not treat staging as approval.
 5. **Human approval gate** — Ask the Admiral of the Navy (대원수) for explicit approval before implementation, merge, release, or activation.
 
 ### Guardrails

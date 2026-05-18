@@ -1,7 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { buildRuntimeContextPrompt, buildSystemPrompt } from "../../src/admiral/prompts.js";
+import { FLEET_ROLE_PROMPT, FLEET_ROLE_PROMPT_NEUTRAL, buildRuntimeContextPrompt, buildSystemPrompt } from "../../src/admiral/prompts.js";
 import { getActiveProtocol, getAllProtocols } from "../../src/admiral/protocols/index.js";
+import { AUTORESEARCH_LOOP } from "../../src/admiral/protocols/standing-orders/index.js";
 import { initSettingsService, resetSettingsService } from "../../src/infra/settings/runtime.js";
 import type { CoreSettingsAPI, SectionDisplayConfig } from "../../src/infra/settings/types.js";
 
@@ -32,6 +33,24 @@ describe("Admiral protocols", () => {
     expect(prompt).not.toContain("positive-control");
     expect(prompt).not.toContain("Standing Orders**: suspended");
     expect(prompt).not.toContain("Control Mode");
+  });
+
+  it("describes the seed briefing and Nimitz validation gates in both role prompts", () => {
+    for (const prompt of [FLEET_ROLE_PROMPT, FLEET_ROLE_PROMPT_NEUTRAL]) {
+      expect(prompt).toContain("Autoresearch seed briefing");
+      expect(prompt).toContain("before Enterprise agenda generation");
+      expect(prompt).toContain("Do not auto-run the manual seed-briefing command");
+      expect(prompt).toContain("Enterprise is the live runtime carrier");
+      expect(prompt).toContain("require Nimitz to pre-validate");
+      expect(prompt).toContain("post-application review");
+    }
+  });
+
+  it("requires Nimitz validation before autoresearch execution and closure", () => {
+    expect(AUTORESEARCH_LOOP.prompt).toContain("Autoresearch seed briefing already existed in context");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("Nimitz has pre-validated the agenda");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("Pre-Closure Review");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("post-application review");
   });
 });
 

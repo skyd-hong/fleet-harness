@@ -20,8 +20,9 @@ A cross-cutting execution procedure that activates when the Admiral of the Navy 
 ### Trigger Conditions
 This procedure applies when ALL of the following hold:
 1. The Admiral of the Navy (대원수) issued a "자기개선 실행" request (Mode 2 — execute, not analysis-only).
-2. Enterprise has been dispatched and returned an improvement agenda with ≥1 item.
-3. The Admiral of the Navy (대원수) has reviewed and approved the agenda (or waived review).
+2. Enterprise has been dispatched and returned an improvement agenda with ≥1 item; if an Autoresearch seed briefing already existed in context, Enterprise used it as advisory input before agenda generation.
+3. Nimitz has pre-validated the agenda, proposed score/metric/evaluation axis, missing evaluation dimensions, and evidence sufficiency.
+4. The Admiral of the Navy (대원수) has reviewed and approved the agenda (or waived review) after that pre-validation step.
 
 ### Per-Item Execution Loop
 
@@ -52,6 +53,13 @@ ${"`"}sessionId${"`"} is the Admiral of the Navy's session identifier for this a
 - Metric unchanged or worse → **discard** (revert code changes if any); log status "discard"; continue.
 - Crash / error / ${"`"}[NO CONSENSUS]${"`"} on ≥1 attempt → **blocked**; log status "blocked"; escalate to Admiral of the Navy (대원수) before continuing.
 
+### Pre-Closure Review
+
+Before declaring the autoresearch session closed:
+- Dispatch Nimitz for a post-application review of kept / discarded / blocked outcomes.
+- Require Nimitz to verify whether the applied changes actually satisfy the agenda intent, and whether the chosen score, metric, or evaluation axis was sufficient.
+- Report any unresolved follow-up gaps before closure instead of silently treating the session as fully validated.
+
 ### Termination Conditions
 
 Stop the loop and deliver the final report when:
@@ -66,6 +74,7 @@ Upon loop termination, report:
 - **Items attempted / kept / discarded / blocked** (counts)
 - **Net metric delta** — for hard-metric items: metric_before → metric_after
 - **Session log** — path to ${"`"}.fleet/autoresearch/sessions/{sessionId}.jsonl${"`"}
+- **Nimitz post-application review** — final validation of kept outcomes, evaluation-axis adequacy, and follow-up gaps before session closure
 - **Remaining agenda** — items not yet executed (if loop terminated early)
 - **Recommended next action** — re-run Enterprise for a fresh agenda, or proceed to Chronicle for documentation`,
 };

@@ -81,11 +81,13 @@ describe("autoresearch seeds", () => {
     const prompt = buildAutoresearchSeedBriefingPrompt("Autoresearch seed briefing\n\nSeeds: 0");
 
     expect(prompt).toContain("advisory context");
-    expect(prompt).toContain("agenda discovery and score validation");
+    expect(prompt).toContain("before Enterprise agenda generation");
     expect(prompt).toContain("Do not dispatch carriers");
+    expect(prompt).toContain("Enterprise remains the live runtime persona");
     expect(prompt).toContain("score, metric, or evaluation axis");
-    expect(prompt).toContain("Nimitz review of score validity");
-    expect(prompt).toContain("evidence sufficiency");
+    expect(prompt).toContain("Nimitz pre-validation of the agenda");
+    expect(prompt).toContain("evaluation-axis completeness");
+    expect(prompt).toContain("post-application review");
     expect(prompt).toContain("Ask for approval before moving to Kirov planning");
     expect(prompt).toContain("Autoresearch seed briefing");
   });
@@ -125,10 +127,16 @@ describe("autoresearch seeds", () => {
     expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("signalStrength: strong"), {
       deliverAs: "followUp",
     });
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("before Enterprise agenda generation"), {
+      deliverAs: "followUp",
+    });
     expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("score, metric, or evaluation axis"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Nimitz review of score validity"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Nimitz pre-validation of the agenda"), {
+      deliverAs: "followUp",
+    });
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("post-application review"), {
       deliverAs: "followUp",
     });
     expect(notify).toHaveBeenCalledWith("Autoresearch seed briefing (1)을 Admiral 후속 턴에 전달했습니다.", "info");

@@ -81,8 +81,12 @@ describe("autoresearch seeds", () => {
     const prompt = buildAutoresearchSeedBriefingPrompt("Autoresearch seed briefing\n\nSeeds: 0");
 
     expect(prompt).toContain("advisory context");
+    expect(prompt).toContain("agenda discovery and score validation");
     expect(prompt).toContain("Do not dispatch carriers");
-    expect(prompt).toContain("ask for approval before execution");
+    expect(prompt).toContain("score, metric, or evaluation axis");
+    expect(prompt).toContain("Nimitz review of score validity");
+    expect(prompt).toContain("evidence sufficiency");
+    expect(prompt).toContain("Ask for approval before moving to Kirov planning");
     expect(prompt).toContain("Autoresearch seed briefing");
   });
 
@@ -104,7 +108,7 @@ describe("autoresearch seeds", () => {
     const briefingCall = registerCommand.mock.calls.find(([name]) => name === "fleet:autoresearch:briefing");
     expect(briefingCall).toBeDefined();
     expect(briefingCall![1]).toEqual(expect.objectContaining({
-      description: "Autoresearch seed briefing 요청",
+      description: "Autoresearch seed/score briefing 요청",
     }));
 
     await briefingCall![1].handler([], {
@@ -119,6 +123,12 @@ describe("autoresearch seeds", () => {
       deliverAs: "followUp",
     });
     expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("signalStrength: strong"), {
+      deliverAs: "followUp",
+    });
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("score, metric, or evaluation axis"), {
+      deliverAs: "followUp",
+    });
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Nimitz review of score validity"), {
       deliverAs: "followUp",
     });
     expect(notify).toHaveBeenCalledWith("Autoresearch seed briefing (1)을 Admiral 후속 턴에 전달했습니다.", "info");

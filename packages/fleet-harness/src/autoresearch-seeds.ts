@@ -114,10 +114,13 @@ export function renderAutoresearchSeedBriefing(seeds: readonly StructuredAutores
 
 export function buildAutoresearchSeedBriefingPrompt(briefing: string): string {
   return [
-    "Review the following Autoresearch seed briefing as advisory context.",
+    "Review the following Autoresearch seed briefing as advisory context for agenda discovery and score validation.",
     "",
     "Do not dispatch carriers, execute code, mutate Fleet Wiki queue files, or start the Autoresearch Loop automatically.",
-    "Summarize viable improvement seeds, note unclassified seeds that may still contain new topics, identify any additional improvement topics beyond the briefing, and ask for approval before execution.",
+    "Use the seeds to identify improvement agenda candidates; also identify additional agenda candidates beyond the briefing.",
+    "For each viable agenda candidate, propose the score, metric, or evaluation axis that could judge whether the agenda goal was achieved.",
+    "Do not treat proposed scores as validated. Prepare the result for Nimitz review of score validity, missing evaluation dimensions, and evidence sufficiency.",
+    "Ask for approval before moving to Kirov planning, Genesis implementation, Ohio execution, or the Autoresearch Loop.",
     "",
     briefing,
   ].join("\n");

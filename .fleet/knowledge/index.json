@@ -57,6 +57,21 @@
     ],
     "updated": "2026-05-18T10:40:47.367Z"
   },
+  "arch-005-autoresearch-loop-procedure": {
+    "path": "wiki/arch-005-autoresearch-loop-procedure.md",
+    "title": "Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건",
+    "tags": [
+      "architecture",
+      "autoresearch",
+      "standing-order",
+      "loop",
+      "fleet-core",
+      "internal",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-18T10:52:55.674Z"
+  },
   "design-001-fleet-autoresearch": {
     "path": "wiki/design-001-fleet-autoresearch.md",
     "title": "Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상",

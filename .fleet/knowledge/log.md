@@ -883,3 +883,35 @@
 - result: `accepted`
 - target: `wiki/arch-004-autoresearch-module.md`
 
+## 2026-05-18T10:52:55.724Z — raw source added
+
+- id: `arch-005-autoresearch-loop-procedure-source`
+- raw_source_ref: `raw/2026-05-18-arch-005-autoresearch-loop-procedure-source-121463f9.md`
+- source_type: `inline`
+- tag_count: `8`
+- title: `feat/researcher_carrier — Autoresearch Loop Standing Order + maxIterations 유틸리티 (2026-05-18)`
+
+## 2026-05-18T10:52:55.733Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T10-52-55-674Z-f56be708`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-arch-005-autoresearch-loop-procedure-source-121463f9.md`
+- target: `wiki/arch-005-autoresearch-loop-procedure.md`
+- warning_count: `0`
+
+## 2026-05-18T10:53:08.716Z — index rebuilt
+
+- entry_count: `10`
+
+## 2026-05-18T10:53:08.718Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T10-52-55-674Z-f56be708`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-arch-005-autoresearch-loop-procedure-source-121463f9.md`
+- result: `accepted`
+- target: `wiki/arch-005-autoresearch-loop-procedure.md`
+

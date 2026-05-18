@@ -2,7 +2,7 @@
 
 ## Summary
 
-- total_entries: `9`
+- total_entries: `10`
 - generated_from: `index.json`
 - ordering: `id ascending`
 
@@ -43,6 +43,15 @@
 - updated: `2026-05-18T10:40:47.367Z`
 - summary: `# Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현`
 - raw_source_ref: `raw/2026-05-18-arch-004-autoresearch-module-source-00deab8a.md`
+
+### arch-005-autoresearch-loop-procedure
+
+- title: `Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건`
+- path: `wiki/arch-005-autoresearch-loop-procedure.md`
+- tags: `architecture, autoresearch, standing-order, loop, fleet-core, internal, reference, current`
+- updated: `2026-05-18T10:52:55.674Z`
+- summary: `# Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건`
+- raw_source_ref: `raw/2026-05-18-arch-005-autoresearch-loop-procedure-source-121463f9.md`
 
 ### design-001-fleet-autoresearch
 
@@ -97,10 +106,12 @@
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 
 ### autoresearch
 
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 
@@ -118,6 +129,7 @@
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
@@ -140,6 +152,7 @@
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 
 ### fleet-harness
 
@@ -171,10 +184,15 @@
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 
 ### keybind
 
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
+
+### loop
+
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 
 ### loop-architecture
 
@@ -209,6 +227,7 @@
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 
@@ -220,6 +239,10 @@
 ### self-improvement
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+
+### standing-order
+
+- [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 
 ### system-prompt
 

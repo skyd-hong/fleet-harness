@@ -11,6 +11,11 @@ import {
   metaphor,
   type FleetCoreRuntimeContext,
 } from "@sbluemin/fleet-core";
+import {
+  buildAutoresearchSeedBriefingPrompt,
+  collectStructuredAutoresearchSeeds,
+  renderAutoresearchSeedBriefing,
+} from "./autoresearch-seeds.js";
 import { bootBridge, ensureBridgeKeybinds } from "./bridge/handler.js";
 import { syncModelConfig } from "./panel/config.js";
 import { completeSimple } from "./provider.js";
@@ -262,6 +267,19 @@ export function registerFleetPiCommands(pi: ExtensionAPI): void {
       }
       pi.sendUserMessage(admiral.protocols.buildCompletionReportRequestPrompt(), { deliverAs: "followUp" });
       ctx.ui.notify("Completion Report 요청을 Admiral 후속 턴에 전달했습니다.", "info");
+    },
+  });
+
+  pi.registerCommand("fleet:autoresearch:briefing", {
+    description: "Autoresearch seed briefing 요청",
+    handler: async (_args, ctx) => {
+      if (typeof pi.sendUserMessage !== "function") {
+        throw new Error("fleet:autoresearch:briefing requires PI sendUserMessage support");
+      }
+      const seeds = await collectStructuredAutoresearchSeeds(ctx.cwd);
+      const briefing = renderAutoresearchSeedBriefing(seeds);
+      pi.sendUserMessage(buildAutoresearchSeedBriefingPrompt(briefing), { deliverAs: "followUp" });
+      ctx.ui.notify(`Autoresearch seed briefing (${seeds.length})을 Admiral 후속 턴에 전달했습니다.`, "info");
     },
   });
 

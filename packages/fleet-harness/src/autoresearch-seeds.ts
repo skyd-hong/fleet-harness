@@ -112,6 +112,17 @@ export function renderAutoresearchSeedBriefing(seeds: readonly StructuredAutores
   return lines.join("\n");
 }
 
+export function buildAutoresearchSeedBriefingPrompt(briefing: string): string {
+  return [
+    "Review the following Autoresearch seed briefing as advisory context.",
+    "",
+    "Do not dispatch carriers, execute code, mutate Fleet Wiki queue files, or start the Autoresearch Loop automatically.",
+    "Summarize viable improvement seeds, note unclassified seeds that may still contain new topics, identify any additional improvement topics beyond the briefing, and ask for approval before execution.",
+    "",
+    briefing,
+  ].join("\n");
+}
+
 function parsePatchBodyMetadata(body: string): PatchBodyMetadata {
   try {
     const parsed = JSON.parse(body) as unknown;

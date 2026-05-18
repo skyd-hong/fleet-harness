@@ -53,3 +53,15 @@ export async function writeConfig(config: AutoresearchConfig): Promise<void> {
   await ensureAutoresearchDirs();
   await fs.writeFile(getConfigPath(), JSON.stringify(config, null, 2) + "\n", "utf8");
 }
+
+export async function countSessionEntries(sessionId: string): Promise<number> {
+  const entries = await readSessionEntries(sessionId);
+  return entries.length;
+}
+
+export async function hasReachedMaxIterations(sessionId: string): Promise<boolean> {
+  const { maxIterations } = await readConfig();
+  if (!maxIterations) return false;
+  const count = await countSessionEntries(sessionId);
+  return count >= maxIterations;
+}

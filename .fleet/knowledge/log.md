@@ -683,3 +683,203 @@
 - result: `accepted`
 - target: `wiki/guide-003-fleet-wiki.md`
 
+## 2026-05-14T10:20:39.778Z — drydock run
+
+- error_count: `2`
+- info_count: `0`
+- issue_count: `2`
+- ok: `false`
+- warning_count: `0`
+
+## 2026-05-14T10:22:32.282Z — raw source added
+
+- id: `arch-001-fleet-core-internals-source`
+- raw_source_ref: `raw/2026-05-14-arch-001-fleet-core-internals-source-80299aad.md`
+- source_type: `inline`
+- tag_count: `6`
+- title: `fleet-harness v0.19.0 전체 코드베이스 심층 정찰 보고서`
+
+## 2026-05-14T10:22:32.286Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T10-22-32-268Z-93ca136f`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-arch-001-fleet-core-internals-source-80299aad.md`
+- target: `wiki/arch-001-fleet-core-internals.md`
+- warning_count: `0`
+
+## 2026-05-14T10:22:54.935Z — index rebuilt
+
+- entry_count: `4`
+
+## 2026-05-14T10:22:54.946Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T10-22-32-268Z-93ca136f`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-arch-001-fleet-core-internals-source-80299aad.md`
+- result: `accepted`
+- target: `wiki/arch-001-fleet-core-internals.md`
+
+## 2026-05-14T11:06:06.469Z — raw source added
+
+- id: `arch-002-admiral-prompt-assembly-source`
+- raw_source_ref: `raw/2026-05-14-arch-002-admiral-prompt-assembly-source-2dbe5c3f.md`
+- source_type: `inline`
+- tag_count: `9`
+- title: `fleet-harness v0.19.0 시스템 프롬프트 조립 심층 분석 (admiral/prompts.ts + fleet-harness hooks)`
+
+## 2026-05-14T11:06:06.475Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T11-06-06-446Z-5c9603b9`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-arch-002-admiral-prompt-assembly-source-2dbe5c3f.md`
+- target: `wiki/arch-002-admiral-prompt-assembly.md`
+- warning_count: `0`
+
+## 2026-05-14T11:31:06.768Z — index rebuilt
+
+- entry_count: `5`
+
+## 2026-05-14T11:31:06.777Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T11-06-06-446Z-5c9603b9`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-arch-002-admiral-prompt-assembly-source-2dbe5c3f.md`
+- result: `accepted`
+- target: `wiki/arch-002-admiral-prompt-assembly.md`
+
+## 2026-05-14T12:23:55.516Z — raw source added
+
+- id: `design-001-fleet-autoresearch-source`
+- raw_source_ref: `raw/2026-05-14-design-001-fleet-autoresearch-source-c7a5c704.md`
+- source_type: `inline`
+- tag_count: `8`
+- title: `Fleet autoresearch 설계 탐색 대화 — karpathy/autoresearch, davebcn87/pi-autoresearch 분석 포함 (2026-05-14)`
+
+## 2026-05-14T12:23:55.525Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T12-23-55-482Z-b8e04ab7`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-design-001-fleet-autoresearch-source-c7a5c704.md`
+- target: `wiki/design-001-fleet-autoresearch.md`
+- warning_count: `0`
+
+## 2026-05-14T12:26:29.998Z — raw source added
+
+- id: `arch-003-carrier-prompt-structure-source`
+- raw_source_ref: `raw/2026-05-14-arch-003-carrier-prompt-structure-source-e312470e.md`
+- source_type: `inline`
+- tag_count: `8`
+- title: `fleet-harness v0.19.0 캐리어 시스템 프롬프트 구조 분석 (carrier/prompts.ts + Ohio/Genesis/Vanguard personas)`
+
+## 2026-05-14T12:26:30.002Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T12-26-29-968Z-d6201389`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-arch-003-carrier-prompt-structure-source-e312470e.md`
+- target: `wiki/arch-003-carrier-prompt-structure.md`
+- warning_count: `0`
+
+## 2026-05-14T12:27:08.041Z — index rebuilt
+
+- entry_count: `6`
+
+## 2026-05-14T12:27:08.044Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T12-23-55-482Z-b8e04ab7`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-design-001-fleet-autoresearch-source-c7a5c704.md`
+- result: `accepted`
+- target: `wiki/design-001-fleet-autoresearch.md`
+
+## 2026-05-14T12:27:10.347Z — index rebuilt
+
+- entry_count: `7`
+
+## 2026-05-14T12:27:10.353Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-14T12-26-29-968Z-d6201389`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-14-arch-003-carrier-prompt-structure-source-e312470e.md`
+- result: `accepted`
+- target: `wiki/arch-003-carrier-prompt-structure.md`
+
+## 2026-05-18T10:18:43.413Z — raw source added
+
+- id: `design-002-autoresearch-loop-architecture-source`
+- raw_source_ref: `raw/2026-05-18-design-002-autoresearch-loop-architecture-source-f8575608.md`
+- source_type: `inline`
+- tag_count: `7`
+- title: `Fleet autoresearch 심화 연구 및 Enterprise 캐리어 구현 (2026-05-18)`
+
+## 2026-05-18T10:18:43.421Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T10-18-43-356Z-c65beb9e`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-design-002-autoresearch-loop-architecture-source-f8575608.md`
+- target: `wiki/design-002-autoresearch-loop-architecture.md`
+- warning_count: `0`
+
+## 2026-05-18T10:21:22.402Z — index rebuilt
+
+- entry_count: `8`
+
+## 2026-05-18T10:21:22.409Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T10-18-43-356Z-c65beb9e`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-design-002-autoresearch-loop-architecture-source-f8575608.md`
+- result: `accepted`
+- target: `wiki/design-002-autoresearch-loop-architecture.md`
+
+## 2026-05-18T10:40:47.424Z — raw source added
+
+- id: `arch-004-autoresearch-module-source`
+- raw_source_ref: `raw/2026-05-18-arch-004-autoresearch-module-source-00deab8a.md`
+- source_type: `inline`
+- tag_count: `7`
+- title: `feat/researcher_carrier 브랜치 구현 기록 — Enterprise 캐리어 + autoresearch 인프라 (2026-05-18)`
+
+## 2026-05-18T10:40:47.434Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T10-40-47-367Z-2202a9dd`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-arch-004-autoresearch-module-source-00deab8a.md`
+- target: `wiki/arch-004-autoresearch-module.md`
+- warning_count: `0`
+
+## 2026-05-18T10:40:59.495Z — index rebuilt
+
+- entry_count: `9`
+
+## 2026-05-18T10:40:59.500Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T10-40-47-367Z-2202a9dd`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-arch-004-autoresearch-module-source-00deab8a.md`
+- result: `accepted`
+- target: `wiki/arch-004-autoresearch-module.md`
+

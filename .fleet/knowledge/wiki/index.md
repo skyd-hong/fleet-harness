@@ -2,11 +2,65 @@
 
 ## Summary
 
-- total_entries: `3`
+- total_entries: `9`
 - generated_from: `index.json`
 - ordering: `id ascending`
 
 ## Entries
+
+### arch-001-fleet-core-internals
+
+- title: `Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘`
+- path: `wiki/arch-001-fleet-core-internals.md`
+- tags: `architecture, fleet-core, fleet-harness, internal, reference, current`
+- updated: `2026-05-14T10:22:32.268Z`
+- summary: `# Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘`
+- raw_source_ref: `raw/2026-05-14-arch-001-fleet-core-internals-source-80299aad.md`
+
+### arch-002-admiral-prompt-assembly
+
+- title: `Architecture - 002 Admiral 시스템 프롬프트 조립 구조`
+- path: `wiki/arch-002-admiral-prompt-assembly.md`
+- tags: `architecture, prompt, system-prompt, fleet-harness, fleet-core, hooks, internal, reference, current`
+- updated: `2026-05-14T11:06:06.446Z`
+- summary: `# Architecture - 002 Admiral 시스템 프롬프트 조립 구조`
+- raw_source_ref: `raw/2026-05-14-arch-002-admiral-prompt-assembly-source-2dbe5c3f.md`
+
+### arch-003-carrier-prompt-structure
+
+- title: `Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리`
+- path: `wiki/arch-003-carrier-prompt-structure.md`
+- tags: `architecture, carrier, prompt, persona, fleet-core, internal, reference, current`
+- updated: `2026-05-14T12:26:29.968Z`
+- summary: `# Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리`
+- raw_source_ref: `raw/2026-05-14-arch-003-carrier-prompt-structure-source-e312470e.md`
+
+### arch-004-autoresearch-module
+
+- title: `Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현`
+- path: `wiki/arch-004-autoresearch-module.md`
+- tags: `architecture, autoresearch, enterprise, fleet-core, internal, reference, current`
+- updated: `2026-05-18T10:40:47.367Z`
+- summary: `# Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현`
+- raw_source_ref: `raw/2026-05-18-arch-004-autoresearch-module-source-00deab8a.md`
+
+### design-001-fleet-autoresearch
+
+- title: `Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상`
+- path: `wiki/design-001-fleet-autoresearch.md`
+- tags: `design, autoresearch, researcher, self-improvement, metrics, task-force, reference, current`
+- updated: `2026-05-14T12:23:55.482Z`
+- summary: `# Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상`
+- raw_source_ref: `raw/2026-05-14-design-001-fleet-autoresearch-source-c7a5c704.md`
+
+### design-002-autoresearch-loop-architecture
+
+- title: `Design - 002 Autoresearch 루프 아키텍처 확정 결정사항`
+- path: `wiki/design-002-autoresearch-loop-architecture.md`
+- tags: `design, autoresearch, enterprise, loop-architecture, researcher, reference, current`
+- updated: `2026-05-18T10:18:43.356Z`
+- summary: `# Design - 002 Autoresearch 루프 아키텍처 확정 결정사항`
+- raw_source_ref: `raw/2026-05-18-design-002-autoresearch-loop-architecture-source-f8575608.md`
 
 ### guide-001-fleet-harness-overview
 
@@ -37,18 +91,60 @@
 
 ## Tags
 
+### architecture
+
+- [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+
+### autoresearch
+
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### carrier
+
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+
 ### carrier-status
 
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 
 ### current
 
+- [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
 
+### design
+
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### enterprise
+
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### fleet-core
+
+- [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+
 ### fleet-harness
 
+- [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 
 ### fleet-wiki
@@ -65,9 +161,28 @@
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
 
+### hooks
+
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+
+### internal
+
+- [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+
 ### keybind
 
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
+
+### loop-architecture
+
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### metrics
+
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 
 ### onboarding
 
@@ -78,6 +193,41 @@
 ### overview
 
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
+
+### persona
+
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+
+### prompt
+
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+
+### reference
+
+- [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+- [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### researcher
+
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### self-improvement
+
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+
+### system-prompt
+
+- [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+
+### task-force
+
+- [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 
 ### workflow
 

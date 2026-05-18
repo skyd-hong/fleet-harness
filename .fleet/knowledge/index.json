@@ -1,4 +1,91 @@
 {
+  "arch-001-fleet-core-internals": {
+    "path": "wiki/arch-001-fleet-core-internals.md",
+    "title": "Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘",
+    "tags": [
+      "architecture",
+      "fleet-core",
+      "fleet-harness",
+      "internal",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-14T10:22:32.268Z"
+  },
+  "arch-002-admiral-prompt-assembly": {
+    "path": "wiki/arch-002-admiral-prompt-assembly.md",
+    "title": "Architecture - 002 Admiral 시스템 프롬프트 조립 구조",
+    "tags": [
+      "architecture",
+      "prompt",
+      "system-prompt",
+      "fleet-harness",
+      "fleet-core",
+      "hooks",
+      "internal",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-14T11:06:06.446Z"
+  },
+  "arch-003-carrier-prompt-structure": {
+    "path": "wiki/arch-003-carrier-prompt-structure.md",
+    "title": "Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리",
+    "tags": [
+      "architecture",
+      "carrier",
+      "prompt",
+      "persona",
+      "fleet-core",
+      "internal",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-14T12:26:29.968Z"
+  },
+  "arch-004-autoresearch-module": {
+    "path": "wiki/arch-004-autoresearch-module.md",
+    "title": "Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현",
+    "tags": [
+      "architecture",
+      "autoresearch",
+      "enterprise",
+      "fleet-core",
+      "internal",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-18T10:40:47.367Z"
+  },
+  "design-001-fleet-autoresearch": {
+    "path": "wiki/design-001-fleet-autoresearch.md",
+    "title": "Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상",
+    "tags": [
+      "design",
+      "autoresearch",
+      "researcher",
+      "self-improvement",
+      "metrics",
+      "task-force",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-14T12:23:55.482Z"
+  },
+  "design-002-autoresearch-loop-architecture": {
+    "path": "wiki/design-002-autoresearch-loop-architecture.md",
+    "title": "Design - 002 Autoresearch 루프 아키텍처 확정 결정사항",
+    "tags": [
+      "design",
+      "autoresearch",
+      "enterprise",
+      "loop-architecture",
+      "researcher",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-18T10:18:43.356Z"
+  },
   "guide-001-fleet-harness-overview": {
     "path": "wiki/guide-001-fleet-harness-overview.md",
     "title": "Guide - 001 fleet-harness 소개",

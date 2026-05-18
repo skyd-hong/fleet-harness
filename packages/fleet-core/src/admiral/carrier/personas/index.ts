@@ -1,6 +1,7 @@
 import type { CliType } from "@sbluemin/fleet-unified-agent";
 
 import { CARRIER_METADATA as CHRONICLE_METADATA } from "./chronicle.js";
+import { CARRIER_METADATA as ENTERPRISE_METADATA } from "./enterprise.js";
 import { CARRIER_METADATA as GENESIS_METADATA } from "./genesis.js";
 import { CARRIER_METADATA as KIROV_METADATA } from "./kirov.js";
 import { CARRIER_METADATA as NIMITZ_METADATA } from "./nimitz.js";
@@ -31,6 +32,7 @@ export const DEFAULT_CARRIER_PERSONAS: readonly DefaultCarrierPersona[] = [
   { cli: "claude", metadata: TEMPEST_METADATA, options: { slot: 7, id: "tempest", displayName: "Tempest", defaultModel: "haiku", defaultEffort: "medium" } },
   { cli: "claude", metadata: CHRONICLE_METADATA, options: { slot: 8, id: "chronicle", displayName: "Chronicle", defaultModel: "sonnet", defaultEffort: "medium" } },
   { cli: "claude", metadata: OHIO_METADATA, options: { slot: 4, id: "ohio", displayName: "Ohio", defaultModel: "sonnet", defaultEffort: "low" } },
+  { cli: "claude", metadata: ENTERPRISE_METADATA, options: { slot: 9, id: "enterprise", displayName: "Enterprise", defaultModel: "sonnet", defaultEffort: "high" } },
 ];
 
 export interface CarrierPersonaRegistry {
@@ -45,6 +47,7 @@ export function registerDefaultCarrierPersonas(registry: CarrierPersonaRegistry)
 
 export {
   CHRONICLE_METADATA,
+  ENTERPRISE_METADATA,
   GENESIS_METADATA,
   KIROV_METADATA,
   NIMITZ_METADATA,

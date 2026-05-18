@@ -87,6 +87,49 @@
     ],
     "updated": "2026-05-18T11:08:10.892Z"
   },
+  "arch-007-autoresearch-nimitz-audit-metadata": {
+    "path": "wiki/arch-007-autoresearch-nimitz-audit-metadata.md",
+    "title": "Architecture - 007 Autoresearch Nimitz Audit Metadata",
+    "tags": [
+      "architecture",
+      "autoresearch",
+      "nimitz",
+      "session-log",
+      "audit",
+      "fleet-core",
+      "current"
+    ],
+    "updated": "2026-05-18T17:26:55.439Z"
+  },
+  "arch-008-autoresearch-nimitz-review-helpers": {
+    "path": "wiki/arch-008-autoresearch-nimitz-review-helpers.md",
+    "title": "Architecture - 008 Autoresearch Nimitz Review Helpers",
+    "tags": [
+      "architecture",
+      "autoresearch",
+      "nimitz",
+      "prompt-builder",
+      "enterprise",
+      "prompt-safety",
+      "fleet-core",
+      "current"
+    ],
+    "updated": "2026-05-18T17:47:25.196Z"
+  },
+  "arch-009-autoresearch-controller-prompt": {
+    "path": "wiki/arch-009-autoresearch-controller-prompt.md",
+    "title": "Architecture - 009 Autoresearch Controller Prompt",
+    "tags": [
+      "architecture",
+      "autoresearch",
+      "controller-prompt",
+      "orchestration",
+      "fleet-core",
+      "fleet-harness",
+      "current"
+    ],
+    "updated": "2026-05-18T18:11:31.535Z"
+  },
   "design-001-fleet-autoresearch": {
     "path": "wiki/design-001-fleet-autoresearch.md",
     "title": "Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상",

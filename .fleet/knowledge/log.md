@@ -1019,3 +1019,107 @@
 - ok: `false`
 - warning_count: `0`
 
+## 2026-05-18T17:26:55.471Z — raw source added
+
+- id: `arch-007-autoresearch-nimitz-audit-metadata-source`
+- raw_source_ref: `raw/2026-05-18-arch-007-autoresearch-nimitz-audit-metadata-source-6bb15f1a.md`
+- source_type: `inline`
+- tag_count: `7`
+- title: `Current implementation review - Autoresearch Nimitz audit metadata`
+
+## 2026-05-18T17:26:55.473Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T17-26-55-439Z-7bfdfa7f`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-arch-007-autoresearch-nimitz-audit-metadata-source-6bb15f1a.md`
+- target: `wiki/arch-007-autoresearch-nimitz-audit-metadata.md`
+- warning_count: `0`
+
+## 2026-05-18T17:28:47.588Z — index rebuilt
+
+- entry_count: `14`
+
+## 2026-05-18T17:28:47.589Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T17-26-55-439Z-7bfdfa7f`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-arch-007-autoresearch-nimitz-audit-metadata-source-6bb15f1a.md`
+- result: `accepted`
+- target: `wiki/arch-007-autoresearch-nimitz-audit-metadata.md`
+
+## 2026-05-18T17:47:25.224Z — raw source added
+
+- id: `arch-008-autoresearch-nimitz-review-helpers-source`
+- raw_source_ref: `raw/2026-05-18-arch-008-autoresearch-nimitz-review-helpers-source-32230760.md`
+- source_type: `inline`
+- tag_count: `8`
+- title: `Current implementation review - Autoresearch Nimitz review helpers`
+
+## 2026-05-18T17:47:25.225Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T17-47-25-196Z-104cfd74`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-arch-008-autoresearch-nimitz-review-helpers-source-32230760.md`
+- target: `wiki/arch-008-autoresearch-nimitz-review-helpers.md`
+- warning_count: `0`
+
+## 2026-05-18T17:48:37.932Z — index rebuilt
+
+- entry_count: `15`
+
+## 2026-05-18T17:48:37.933Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T17-47-25-196Z-104cfd74`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-arch-008-autoresearch-nimitz-review-helpers-source-32230760.md`
+- result: `accepted`
+- target: `wiki/arch-008-autoresearch-nimitz-review-helpers.md`
+
+## 2026-05-18T18:09:42.592Z — drydock run
+
+- error_count: `2`
+- info_count: `12`
+- issue_count: `14`
+- ok: `false`
+- warning_count: `0`
+
+## 2026-05-18T18:11:31.550Z — raw source added
+
+- id: `arch-009-autoresearch-controller-prompt-source`
+- raw_source_ref: `raw/2026-05-18-arch-009-autoresearch-controller-prompt-source-02e613f7.md`
+- source_type: `inline`
+- tag_count: `7`
+- title: `Current implementation review - Autoresearch controller prompt`
+
+## 2026-05-18T18:11:31.552Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T18-11-31-535Z-fc8a3565`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-arch-009-autoresearch-controller-prompt-source-02e613f7.md`
+- target: `wiki/arch-009-autoresearch-controller-prompt.md`
+- warning_count: `0`
+
+## 2026-05-18T18:11:36.664Z — index rebuilt
+
+- entry_count: `16`
+
+## 2026-05-18T18:11:36.665Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T18-11-31-535Z-fc8a3565`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-arch-009-autoresearch-controller-prompt-source-02e613f7.md`
+- result: `accepted`
+- target: `wiki/arch-009-autoresearch-controller-prompt.md`
+

@@ -80,15 +80,13 @@ describe("autoresearch seeds", () => {
   it("wraps seed briefings as manual advisory follow-up prompts", async () => {
     const prompt = buildAutoresearchSeedBriefingPrompt("Autoresearch seed briefing\n\nSeeds: 0");
 
-    expect(prompt).toContain("advisory context");
-    expect(prompt).toContain("before Enterprise agenda generation");
-    expect(prompt).toContain("Do not dispatch carriers");
-    expect(prompt).toContain("Enterprise remains the live runtime persona");
-    expect(prompt).toContain("score, metric, or evaluation axis");
-    expect(prompt).toContain("Nimitz pre-validation of the agenda");
-    expect(prompt).toContain("evaluation-axis completeness");
-    expect(prompt).toContain("post-application review");
-    expect(prompt).toContain("Ask for approval before moving to Kirov planning");
+    expect(prompt).toContain("Autoresearch controller prompt");
+    expect(prompt).toContain("Manual orchestration only.");
+    expect(prompt).toContain("Enterprise agenda request");
+    expect(prompt).toContain("Nimitz pre-validation request");
+    expect(prompt).toContain("Admiral approval checkpoint");
+    expect(prompt).toContain("Sentinel review");
+    expect(prompt).toContain("Append-only session log guidance");
     expect(prompt).toContain("Autoresearch seed briefing");
   });
 
@@ -110,7 +108,7 @@ describe("autoresearch seeds", () => {
     const briefingCall = registerCommand.mock.calls.find(([name]) => name === "fleet:autoresearch:briefing");
     expect(briefingCall).toBeDefined();
     expect(briefingCall![1]).toEqual(expect.objectContaining({
-      description: "Autoresearch seed/score briefing 요청",
+      description: "Autoresearch controller prompt 요청",
     }));
 
     await briefingCall![1].handler([], {
@@ -121,22 +119,22 @@ describe("autoresearch seeds", () => {
     expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Autoresearch seed briefing"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Do not dispatch carriers"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Autoresearch controller prompt"), {
       deliverAs: "followUp",
     });
     expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("signalStrength: strong"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("before Enterprise agenda generation"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Enterprise agenda request"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("score, metric, or evaluation axis"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Nimitz pre-validation request"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Nimitz pre-validation of the agenda"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Sentinel review"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("post-application review"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Append-only session log guidance"), {
       deliverAs: "followUp",
     });
     expect(notify).toHaveBeenCalledWith("Autoresearch seed briefing (1)을 Admiral 후속 턴에 전달했습니다.", "info");

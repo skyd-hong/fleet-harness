@@ -41,14 +41,20 @@ For each agenda item in priority order:
 - **Hard metric** (code_quality dimension): run ${"`"}tsc --noEmit${"`"}, ${"`"}biome lint${"`"}, or ${"`"}wiki_drydock${"`"} as applicable; compare count before vs. after.
 - **Soft metric** (prompt_quality / carrier_behavior dimension): dispatch ${"`"}carrier_taskforce${"`"} with Sentinel role across ≥2 backends; 2/3 consensus → decision; ${"`"}[NO CONSENSUS]${"`"} → escalate to Admiral of the Navy (대원수) before proceeding.
 
-**Step 4 — Record result:**
-Append one JSONL line to ${"`"}.fleet/autoresearch/sessions/{sessionId}.jsonl${"`"}:
+**Step 4 — Determine outcome and complete audits:**
+- Determine the provisional status for the agenda item: ${"`"}keep${"`"}, ${"`"}discard${"`"}, or ${"`"}blocked${"`"}.
+- If a Nimitz post-application review is available for this item, include it in the final agenda item record before appending the JSONL line.
+- If post-application review is deferred until session closure, report the deferred review in the final report; do not append a separate validation-only JSONL line.
+
+**Step 5 — Record final agenda item entry:**
+Append one JSONL line to ${"`"}.fleet/autoresearch/sessions/{sessionId}.jsonl${"`"} after the agenda item outcome and available Nimitz audits are known:
 ${"```"}json
-{"id":"<ulid>","timestamp":"<ISO-8601>","dimension":"<dim>","agendaItemId":"<id>","description":"<summary>","status":"keep|discard|blocked","evidence":"<file or metric>","metricBefore":<n>,"metricAfter":<n>,"metricUnit":"<unit>","successCriterion":"<criterion>","carrierJobIds":["<id>"]}
+{"id":"<ulid>","timestamp":"<ISO-8601>","dimension":"<dim>","agendaItemId":"<id>","description":"<summary>","status":"keep|discard|blocked","evidence":"<file or metric>","metricBefore":<n>,"metricAfter":<n>,"metricUnit":"<unit>","successCriterion":"<criterion>","carrierJobIds":["<id>"],"nimitzReview":{"preValidation":{"decision":"approved|needs_revision|rejected|inconclusive","carrierJobId":"<id>","timestamp":"<ISO-8601>","summary":"<summary>","checkOutcomes":{"agenda":"pass|fail|unknown","score":"pass|fail|unknown","evaluationAxis":"pass|fail|unknown","evidence":"pass|fail|unknown"},"concerns":["<optional>"],"followUps":["<optional>"]},"postApplication":{"decision":"validated|needs_revision|rejected|inconclusive","carrierJobId":"<id>","timestamp":"<ISO-8601>","summary":"<summary>","checkOutcomes":{"agenda":"pass|fail|unknown","score":"pass|fail|unknown","evaluationAxis":"pass|fail|unknown","evidence":"pass|fail|unknown"},"concerns":["<optional>"],"followUps":["<optional>"]}}}
 ${"```"}
 ${"`"}sessionId${"`"} is the Admiral of the Navy's session identifier for this autoresearch run (use the current date-time slug if none has been established).
+- Log Nimitz pre-validation and available post-application audit metadata inside the same agenda item entry; do not append separate validation-only lines because session iteration counting is line-based.
 
-**Step 5 — Keep or discard:**
+**Step 6 — Keep or discard:**
 - Metric improved AND hard check passes → **keep**; continue to next item.
 - Metric unchanged or worse → **discard** (revert code changes if any); log status "discard"; continue.
 - Crash / error / ${"`"}[NO CONSENSUS]${"`"} on ≥1 attempt → **blocked**; log status "blocked"; escalate to Admiral of the Navy (대원수) before continuing.
@@ -58,6 +64,7 @@ ${"`"}sessionId${"`"} is the Admiral of the Navy's session identifier for this a
 Before declaring the autoresearch session closed:
 - Dispatch Nimitz for a post-application review of kept / discarded / blocked outcomes.
 - Require Nimitz to verify whether the applied changes actually satisfy the agenda intent, and whether the chosen score, metric, or evaluation axis was sufficient.
+- Prefer recording post-application audits before appending each final agenda item entry. If the review is deferred until closure, include it in the final report and do not create an extra JSONL line.
 - Report any unresolved follow-up gaps before closure instead of silently treating the session as fully validated.
 
 ### Termination Conditions

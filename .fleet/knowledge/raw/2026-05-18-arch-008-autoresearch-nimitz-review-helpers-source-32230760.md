@@ -1,0 +1,9 @@
+---
+id: "arch-008-autoresearch-nimitz-review-helpers-source"
+created: "2026-05-18T17:47:25.196Z"
+sourceType: "inline"
+title: "Current implementation review - Autoresearch Nimitz review helpers"
+tags: ["architecture", "autoresearch", "nimitz", "prompt-builder", "enterprise", "prompt-safety", "fleet-core", "current"]
+contentHash: "32230760"
+---
+Branch context: 019e1ebc-ee97-730d-988c-10ce626db83e / feat/researcher_carrier. The user asked to proceed through prior plan step 5, while avoiding overengineering and preserving the no commit/push constraint. The selected scope was pure helper-level implementation only: strengthen Enterprise agenda output contract, add Nimitz pre-validation and post-application review request builders, and add explicit nimitzReview record builders. Vanguard recommended a new leaf module under packages/fleet-core/src/admiral/autoresearch, exported through autoresearch/index.ts. Genesis implemented packages/fleet-core/src/admiral/autoresearch/nimitz-review.ts, exported it, strengthened packages/fleet-core/src/admiral/carrier/personas/enterprise.ts, and added packages/fleet-core/tests/fleet/autoresearch-nimitz-review.test.ts. Sentinel found one Medium prompt-safety issue: dynamic Enterprise/seed-derived text was interpolated into XML-like prompt blocks without untrusted-data framing. Genesis fixed it by JSON-delimiting and XML-escaping dynamic fields, bounding item counts/field lengths, and adding explicit untrusted-data instructions. Sentinel re-review passed with no findings. Local verification passed: fleet-core autoresearch-nimitz-review/store/protocols vitest, fleet-core typecheck, fleet-core build, and git diff --check.

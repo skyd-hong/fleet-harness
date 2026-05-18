@@ -49,6 +49,8 @@ describe("Admiral protocols", () => {
   it("requires Nimitz validation before autoresearch execution and closure", () => {
     expect(AUTORESEARCH_LOOP.prompt).toContain("Autoresearch seed briefing already existed in context");
     expect(AUTORESEARCH_LOOP.prompt).toContain("Nimitz has pre-validated the agenda");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("\"nimitzReview\"");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("same agenda item entry");
     expect(AUTORESEARCH_LOOP.prompt).toContain("Pre-Closure Review");
     expect(AUTORESEARCH_LOOP.prompt).toContain("post-application review");
   });

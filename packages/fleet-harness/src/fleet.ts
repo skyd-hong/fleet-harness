@@ -271,7 +271,7 @@ export function registerFleetPiCommands(pi: ExtensionAPI): void {
   });
 
   pi.registerCommand("fleet:autoresearch:briefing", {
-    description: "Autoresearch seed/score briefing 요청",
+    description: "Autoresearch controller prompt 요청",
     handler: async (_args, ctx) => {
       if (typeof pi.sendUserMessage !== "function") {
         throw new Error("fleet:autoresearch:briefing requires PI sendUserMessage support");

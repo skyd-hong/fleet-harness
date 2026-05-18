@@ -2,7 +2,7 @@
 
 ## Summary
 
-- total_entries: `13`
+- total_entries: `16`
 - generated_from: `index.json`
 - ordering: `id ascending`
 
@@ -61,6 +61,33 @@
 - updated: `2026-05-18T11:08:10.892Z`
 - summary: `# Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진`
 - raw_source_ref: `raw/2026-05-18-arch-006-autoresearch-scenario-runner-source-c87208a7.md`
+
+### arch-007-autoresearch-nimitz-audit-metadata
+
+- title: `Architecture - 007 Autoresearch Nimitz Audit Metadata`
+- path: `wiki/arch-007-autoresearch-nimitz-audit-metadata.md`
+- tags: `architecture, autoresearch, nimitz, session-log, audit, fleet-core, current`
+- updated: `2026-05-18T17:26:55.439Z`
+- summary: `# Architecture - 007 Autoresearch Nimitz Audit Metadata`
+- raw_source_ref: `raw/2026-05-18-arch-007-autoresearch-nimitz-audit-metadata-source-6bb15f1a.md`
+
+### arch-008-autoresearch-nimitz-review-helpers
+
+- title: `Architecture - 008 Autoresearch Nimitz Review Helpers`
+- path: `wiki/arch-008-autoresearch-nimitz-review-helpers.md`
+- tags: `architecture, autoresearch, nimitz, prompt-builder, enterprise, prompt-safety, fleet-core, current`
+- updated: `2026-05-18T17:47:25.196Z`
+- summary: `# Architecture - 008 Autoresearch Nimitz Review Helpers`
+- raw_source_ref: `raw/2026-05-18-arch-008-autoresearch-nimitz-review-helpers-source-32230760.md`
+
+### arch-009-autoresearch-controller-prompt
+
+- title: `Architecture - 009 Autoresearch Controller Prompt`
+- path: `wiki/arch-009-autoresearch-controller-prompt.md`
+- tags: `architecture, autoresearch, controller-prompt, orchestration, fleet-core, fleet-harness, current`
+- updated: `2026-05-18T18:11:31.535Z`
+- summary: `# Architecture - 009 Autoresearch Controller Prompt`
+- raw_source_ref: `raw/2026-05-18-arch-009-autoresearch-controller-prompt-source-02e613f7.md`
 
 ### design-001-fleet-autoresearch
 
@@ -135,12 +162,22 @@
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
+
+### audit
+
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
 
 ### autoresearch
 
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
@@ -154,6 +191,10 @@
 
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 
+### controller-prompt
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
+
 ### current
 
 - [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
@@ -162,6 +203,9 @@
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
@@ -180,6 +224,7 @@
 ### enterprise
 
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
@@ -195,11 +240,15 @@
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
 - [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 
 ### fleet-harness
 
 - [[wiki:arch-001-fleet-core-internals]] — Architecture - 001 fleet-core 내부 구조 및 핵심 메커니즘
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 
 ### fleet-wiki
@@ -252,6 +301,8 @@
 
 ### nimitz
 
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 - [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
@@ -260,6 +311,10 @@
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
+
+### orchestration
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 
 ### overview
 
@@ -273,6 +328,14 @@
 
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+
+### prompt-builder
+
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
+
+### prompt-safety
+
+- [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
 
 ### protocol
 
@@ -302,6 +365,10 @@
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+
+### session-log
+
+- [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
 
 ### standing-order
 

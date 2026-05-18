@@ -1,0 +1,9 @@
+---
+id: "arch-009-autoresearch-controller-prompt-source"
+created: "2026-05-18T18:11:31.535Z"
+sourceType: "inline"
+title: "Current implementation review - Autoresearch controller prompt"
+tags: ["architecture", "autoresearch", "controller-prompt", "orchestration", "fleet-core", "fleet-harness", "current"]
+contentHash: "02e613f7"
+---
+Branch context: 019e1ebc-ee97-730d-988c-10ce626db83e / feat/researcher_carrier. The user asked to stop over-splitting and proceed toward the ideal Autoresearch flow, including implementation, review, Wiki/doc alignment, commit, and push. Nimitz recommended one coherent controller prompt helper rather than a runtime state machine: seed briefing -> Enterprise agenda request -> Nimitz pre-validation -> Admiral approval checkpoint -> Kirov/Genesis/Ohio handoff -> Sentinel review -> Nimitz post-review -> append-only session log guidance. Vanguard confirmed the smallest seams: core prompt helpers under admiral.autoresearch and existing harness fleet:autoresearch:briefing command follow-up injection. Genesis implemented packages/fleet-core/src/admiral/autoresearch/controller-prompt.ts, exported it, and changed packages/fleet-harness/src/autoresearch-seeds.ts so the existing command emits the controller prompt instead of a briefing-only prompt. The helper is pure prompt construction only. Dynamic seed/session data is JSON-delimited, XML-safe, bounded, and marked untrusted. Sentinel final review passed, confirming no automatic dispatch, state machine, parser, auto-approval, or session mutation was added. Verification passed: core controller/nimitz/store/protocol tests, harness autoresearch-seeds test, core typecheck, core build, harness build, and git diff --check. Harness typecheck and wiki_drydock still have pre-existing unrelated failures.

@@ -5,6 +5,9 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ## [Unreleased]
 
+### Added
+- [core] Admiral now recognizes the keyword "자기개선" to begin the autoresearch loop, and a new admiral.autoresearch namespace persists session entries under ~/.fleet/autoresearch/
+
 ## [0.19.0] - 2026-05-13
 
 Release v0.19.0

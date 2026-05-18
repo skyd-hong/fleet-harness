@@ -1,4 +1,5 @@
 import { agent } from "./agent/index.js";
+import * as autoresearch from "./autoresearch/index.js";
 import * as carrier from "./carrier/index.js";
 import * as carrierJobs from "./carrier-jobs/index.js";
 import * as constants from "../constants.js";
@@ -16,6 +17,7 @@ export * from "./request-directive/index.js";
 
 export const admiral = {
   agent,
+  autoresearch,
   carrier,
   squadron,
   taskforce,

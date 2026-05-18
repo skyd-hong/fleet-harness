@@ -2,7 +2,7 @@
 
 ## Summary
 
-- total_entries: `12`
+- total_entries: `13`
 - generated_from: `index.json`
 - ordering: `id ascending`
 
@@ -89,6 +89,15 @@
 - summary: `# Design - 003 Autoresearch Score Validation Loop`
 - raw_source_ref: `raw/2026-05-18-design-003-autoresearch-score-validation-loop-source-4e18130d.md`
 
+### design-004-autoresearch-standing-order-subflow
+
+- title: `Design - 004 Autoresearch Standing Order Sub-flow`
+- path: `wiki/design-004-autoresearch-standing-order-subflow.md`
+- tags: `design, autoresearch, protocol, standing-order, fleet-action, nimitz, current`
+- updated: `2026-05-18T16:57:19.787Z`
+- summary: `# Design - 004 Autoresearch Standing Order Sub-flow`
+- raw_source_ref: `raw/2026-05-18-design-004-autoresearch-standing-order-subflow-source-ba5c8a6a.md`
+
 ### guide-001-fleet-harness-overview
 
 - title: `Guide - 001 fleet-harness 소개`
@@ -135,6 +144,7 @@
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### carrier
 
@@ -155,6 +165,7 @@
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
@@ -164,12 +175,17 @@
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### enterprise
 
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+
+### fleet-action
+
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### fleet-core
 
@@ -237,6 +253,7 @@
 ### nimitz
 
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### onboarding
 
@@ -256,6 +273,10 @@
 
 - [[wiki:arch-002-admiral-prompt-assembly]] — Architecture - 002 Admiral 시스템 프롬프트 조립 구조
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
+
+### protocol
+
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### reference
 
@@ -285,6 +306,7 @@
 ### standing-order
 
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### system-prompt
 

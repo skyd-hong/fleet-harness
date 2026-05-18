@@ -130,6 +130,20 @@
     ],
     "updated": "2026-05-18T16:22:54.980Z"
   },
+  "design-004-autoresearch-standing-order-subflow": {
+    "path": "wiki/design-004-autoresearch-standing-order-subflow.md",
+    "title": "Design - 004 Autoresearch Standing Order Sub-flow",
+    "tags": [
+      "design",
+      "autoresearch",
+      "protocol",
+      "standing-order",
+      "fleet-action",
+      "nimitz",
+      "current"
+    ],
+    "updated": "2026-05-18T16:57:19.787Z"
+  },
   "guide-001-fleet-harness-overview": {
     "path": "wiki/guide-001-fleet-harness-overview.md",
     "title": "Guide - 001 fleet-harness 소개",

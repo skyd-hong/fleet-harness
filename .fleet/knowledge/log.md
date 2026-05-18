@@ -979,3 +979,43 @@
 - result: `accepted`
 - target: `wiki/design-003-autoresearch-score-validation-loop.md`
 
+## 2026-05-18T16:57:19.816Z — raw source added
+
+- id: `design-004-autoresearch-standing-order-subflow-source`
+- raw_source_ref: `raw/2026-05-18-design-004-autoresearch-standing-order-subflow-source-ba5c8a6a.md`
+- source_type: `inline`
+- tag_count: `7`
+- title: `Current conversation clarification - autoresearch remains Fleet Action sub-flow`
+
+## 2026-05-18T16:57:19.817Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T16-57-19-787Z-d7b2859d`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-design-004-autoresearch-standing-order-subflow-source-ba5c8a6a.md`
+- target: `wiki/design-004-autoresearch-standing-order-subflow.md`
+- warning_count: `0`
+
+## 2026-05-18T16:58:09.340Z — index rebuilt
+
+- entry_count: `13`
+
+## 2026-05-18T16:58:09.342Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T16-57-19-787Z-d7b2859d`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-18-design-004-autoresearch-standing-order-subflow-source-ba5c8a6a.md`
+- result: `accepted`
+- target: `wiki/design-004-autoresearch-standing-order-subflow.md`
+
+## 2026-05-18T16:59:20.406Z — drydock run
+
+- error_count: `2`
+- info_count: `10`
+- issue_count: `12`
+- ok: `false`
+- warning_count: `0`
+

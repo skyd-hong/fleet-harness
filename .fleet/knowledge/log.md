@@ -915,3 +915,35 @@
 - result: `accepted`
 - target: `wiki/arch-005-autoresearch-loop-procedure.md`
 
+## 2026-05-18T11:08:10.918Z — raw source added
+
+- id: `arch-006-autoresearch-scenario-runner-source`
+- raw_source_ref: `raw/2026-05-18-arch-006-autoresearch-scenario-runner-source-c87208a7.md`
+- source_type: `inline`
+- tag_count: `8`
+- title: `feat/researcher_carrier — autoresearch_run_scenario MCP 툴 구현 (2026-05-18, commit 34d5197)`
+
+## 2026-05-18T11:08:10.924Z — patch enqueued
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T11-08-10-892Z-df81b178`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-arch-006-autoresearch-scenario-runner-source-c87208a7.md`
+- target: `wiki/arch-006-autoresearch-scenario-runner.md`
+- warning_count: `0`
+
+## 2026-05-18T11:09:06.357Z — index rebuilt
+
+- entry_count: `11`
+
+## 2026-05-18T11:09:06.362Z — patch approved
+
+- op: `create_wiki`
+- patch_id: `2026-05-18T11-08-10-892Z-df81b178`
+- patch_set_id: `null`
+- proposer: `admiral`
+- raw_source_ref: `raw/2026-05-18-arch-006-autoresearch-scenario-runner-source-c87208a7.md`
+- result: `accepted`
+- target: `wiki/arch-006-autoresearch-scenario-runner.md`
+

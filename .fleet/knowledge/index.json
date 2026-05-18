@@ -72,6 +72,21 @@
     ],
     "updated": "2026-05-18T10:52:55.674Z"
   },
+  "arch-006-autoresearch-scenario-runner": {
+    "path": "wiki/arch-006-autoresearch-scenario-runner.md",
+    "title": "Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진",
+    "tags": [
+      "architecture",
+      "autoresearch",
+      "scenario",
+      "mcp-tool",
+      "fleet-core",
+      "internal",
+      "reference",
+      "current"
+    ],
+    "updated": "2026-05-18T11:08:10.892Z"
+  },
   "design-001-fleet-autoresearch": {
     "path": "wiki/design-001-fleet-autoresearch.md",
     "title": "Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상",

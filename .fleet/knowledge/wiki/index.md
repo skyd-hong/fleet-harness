@@ -2,7 +2,7 @@
 
 ## Summary
 
-- total_entries: `10`
+- total_entries: `11`
 - generated_from: `index.json`
 - ordering: `id ascending`
 
@@ -52,6 +52,15 @@
 - updated: `2026-05-18T10:52:55.674Z`
 - summary: `# Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건`
 - raw_source_ref: `raw/2026-05-18-arch-005-autoresearch-loop-procedure-source-121463f9.md`
+
+### arch-006-autoresearch-scenario-runner
+
+- title: `Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진`
+- path: `wiki/arch-006-autoresearch-scenario-runner.md`
+- tags: `architecture, autoresearch, scenario, mcp-tool, fleet-core, internal, reference, current`
+- updated: `2026-05-18T11:08:10.892Z`
+- summary: `# Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진`
+- raw_source_ref: `raw/2026-05-18-arch-006-autoresearch-scenario-runner-source-c87208a7.md`
 
 ### design-001-fleet-autoresearch
 
@@ -107,11 +116,13 @@
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 
 ### autoresearch
 
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 
@@ -130,6 +141,7 @@
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
@@ -153,6 +165,7 @@
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 
 ### fleet-harness
 
@@ -185,6 +198,7 @@
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 
 ### keybind
 
@@ -197,6 +211,10 @@
 ### loop-architecture
 
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### mcp-tool
+
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 
 ### metrics
 
@@ -228,6 +246,7 @@
 - [[wiki:arch-003-carrier-prompt-structure]] — Architecture - 003 캐리어 시스템 프롬프트 구조 및 페르소나 격리
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 
@@ -235,6 +254,10 @@
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+
+### scenario
+
+- [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 
 ### self-improvement
 

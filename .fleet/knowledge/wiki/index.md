@@ -2,7 +2,7 @@
 
 ## Summary
 
-- total_entries: `11`
+- total_entries: `12`
 - generated_from: `index.json`
 - ordering: `id ascending`
 
@@ -80,6 +80,15 @@
 - summary: `# Design - 002 Autoresearch 루프 아키텍처 확정 결정사항`
 - raw_source_ref: `raw/2026-05-18-design-002-autoresearch-loop-architecture-source-f8575608.md`
 
+### design-003-autoresearch-score-validation-loop
+
+- title: `Design - 003 Autoresearch Score Validation Loop`
+- path: `wiki/design-003-autoresearch-score-validation-loop.md`
+- tags: `design, autoresearch, enterprise, nimitz, metrics, self-improvement, current`
+- updated: `2026-05-18T16:22:54.980Z`
+- summary: `# Design - 003 Autoresearch Score Validation Loop`
+- raw_source_ref: `raw/2026-05-18-design-003-autoresearch-score-validation-loop-source-4e18130d.md`
+
 ### guide-001-fleet-harness-overview
 
 - title: `Guide - 001 fleet-harness 소개`
@@ -125,6 +134,7 @@
 - [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
 ### carrier
 
@@ -144,6 +154,7 @@
 - [[wiki:arch-006-autoresearch-scenario-runner]] — Architecture - 006 autoresearch_run_scenario 툴 및 시나리오 평가 엔진
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
@@ -152,11 +163,13 @@
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
 ### enterprise
 
 - [[wiki:arch-004-autoresearch-module]] — Architecture - 004 admiral.autoresearch 모듈 및 자기개선 트리거 구현
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
 ### fleet-core
 
@@ -219,6 +232,11 @@
 ### metrics
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
+
+### nimitz
+
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
 ### onboarding
 
@@ -262,6 +280,7 @@
 ### self-improvement
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+- [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
 ### standing-order
 

@@ -116,6 +116,20 @@
     ],
     "updated": "2026-05-18T10:18:43.356Z"
   },
+  "design-003-autoresearch-score-validation-loop": {
+    "path": "wiki/design-003-autoresearch-score-validation-loop.md",
+    "title": "Design - 003 Autoresearch Score Validation Loop",
+    "tags": [
+      "design",
+      "autoresearch",
+      "enterprise",
+      "nimitz",
+      "metrics",
+      "self-improvement",
+      "current"
+    ],
+    "updated": "2026-05-18T16:22:54.980Z"
+  },
   "guide-001-fleet-harness-overview": {
     "path": "wiki/guide-001-fleet-harness-overview.md",
     "title": "Guide - 001 fleet-harness 소개",

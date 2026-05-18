@@ -7,6 +7,7 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 
 ### Added
 - [core] Admiral now recognizes the keyword "자기개선" to begin the autoresearch loop, and a new admiral.autoresearch namespace persists session entries under ~/.fleet/autoresearch/
+- [core] Add autoresearch_run_scenario tool to evaluate stored scenarios against the latest autoresearch session entry
 
 ## [0.19.0] - 2026-05-13
 

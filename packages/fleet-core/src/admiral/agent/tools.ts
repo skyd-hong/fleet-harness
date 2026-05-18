@@ -1,4 +1,5 @@
 import type { AgentToolCtx, AgentToolSpec, McpCallToolResult } from "./types.js";
+import { buildAutoresearchRunScenarioToolSpec } from "../autoresearch/tool-spec.js";
 import { buildCarrierJobsToolSpec } from "../carrier-jobs/tool-spec.js";
 import { buildCarrierDispatchToolSpec } from "../carrier/tool-spec.js";
 import { buildRequestDirectiveToolSpec } from "../request-directive/tool-spec.js";
@@ -183,6 +184,7 @@ function buildDefaultToolSpecs(): readonly AgentToolSpec[] {
   if (squadron) specs.push(squadron);
   if (taskForce) specs.push(taskForce);
   specs.push(buildCarrierJobsToolSpec());
+  specs.push(buildAutoresearchRunScenarioToolSpec());
   specs.push(buildRequestDirectiveToolSpec());
 
   return specs;

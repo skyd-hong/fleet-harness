@@ -7,10 +7,12 @@
 
 import type { StandingOrder } from "./types.js";
 
+import { AUTORESEARCH_LOOP } from "./autoresearch-loop.js";
 import { CARRIER_OPERATIONS_POLICY } from "./carrier-operations-policy.js";
 import { DEEP_DIVE } from "./deep-dive.js";
 import { RESULT_INTEGRITY } from "./result-integrity.js";
 
+export * from "./autoresearch-loop.js";
 export * from "./deep-dive.js";
 export * from "./carrier-operations-policy.js";
 export * from "./result-integrity.js";
@@ -25,6 +27,7 @@ const STANDING_ORDERS: readonly StandingOrder[] = [
   CARRIER_OPERATIONS_POLICY,
   DEEP_DIVE,
   RESULT_INTEGRITY,
+  AUTORESEARCH_LOOP,
 ];
 
 // ─────────────────────────────────────────────────────────

@@ -1163,3 +1163,35 @@
 - ok: `false`
 - warning_count: `0`
 
+## 2026-05-19T09:47:08.898Z — raw source added
+
+- id: `arch-009-autoresearch-controller-prompt-source`
+- raw_source_ref: `raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-3d358c5f.md`
+- source_type: `inline`
+- tag_count: `13`
+- title: `Stable-host / unstable-target Autoresearch testing model discussion`
+
+## 2026-05-19T09:47:08.900Z — patch enqueued
+
+- op: `update_wiki`
+- patch_id: `2026-05-19T09-47-08-867Z-5dc0964a`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-3d358c5f.md`
+- target: `wiki/arch-009-autoresearch-controller-prompt.md`
+- warning_count: `0`
+
+## 2026-05-19T14:45:49.929Z — index rebuilt
+
+- entry_count: `16`
+
+## 2026-05-19T14:45:49.930Z — patch approved
+
+- op: `update_wiki`
+- patch_id: `2026-05-19T09-47-08-867Z-5dc0964a`
+- patch_set_id: `null`
+- proposer: `codex`
+- raw_source_ref: `raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-3d358c5f.md`
+- result: `accepted`
+- target: `wiki/arch-009-autoresearch-controller-prompt.md`
+

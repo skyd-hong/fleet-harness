@@ -127,11 +127,14 @@
       "nimitz",
       "evaluation-axis",
       "usage-guide",
+      "testing",
+      "worktree",
+      "smoke-test",
       "fleet-core",
       "fleet-harness",
       "current"
     ],
-    "updated": "2026-05-19T02:27:33.620Z"
+    "updated": "2026-05-19T09:47:08.867Z"
   },
   "design-001-fleet-autoresearch": {
     "path": "wiki/design-001-fleet-autoresearch.md",

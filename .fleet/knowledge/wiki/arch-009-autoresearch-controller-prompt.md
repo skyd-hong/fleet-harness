@@ -1,11 +1,11 @@
 ---
 id: "arch-009-autoresearch-controller-prompt"
 title: "Architecture - 009 Autoresearch Controller Prompt"
-tags: ["architecture", "autoresearch", "controller-prompt", "standing-order", "nimitz", "evaluation-axis", "usage-guide", "fleet-core", "fleet-harness", "current"]
+tags: ["architecture", "autoresearch", "controller-prompt", "standing-order", "nimitz", "evaluation-axis", "usage-guide", "testing", "worktree", "smoke-test", "fleet-core", "fleet-harness", "current"]
 created: "2026-05-18T18:11:31.535Z"
-updated: "2026-05-19T02:27:33.620Z"
-version: 2
-rawSourceRef: "raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-de6c680a.md"
+updated: "2026-05-19T09:47:08.867Z"
+version: 3
+rawSourceRef: "raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-3d358c5f.md"
 ---
 # Architecture - 009 Autoresearch Controller Prompt
 
@@ -148,23 +148,94 @@ After Nimitz returns `approved` and the Admiral explicitly approves execution:
 5. Request Nimitz post-application review before declaring clean closure.
 6. Append exactly one JSONL session entry for the agenda-item attempt.
 
+### Two-Lane Runtime Testing Model
+
+Autoresearch runtime testing should separate the process that controls the loop from the codebase being improved.
+
+Use two lanes:
+
+- **Stable Fleet** — the orchestrator of record. It runs the controller flow, dispatches carriers, manages audit decisions, and decides keep/discard/blocked.
+- **Unstable worktree** — the implementation target. It receives code changes, build/test commands, wiki checks, and scenario runs.
+- **Unstable Fleet fresh process** — a bounded smoke host. It is launched only after target validation passes, then shut down after checking the changed runtime behavior.
+
+Do not normally let unstable Fleet orchestrate its own self-improvement. If it breaks, the control plane breaks with it.
+
+The safe loop is:
+
+```text
+stable Fleet host
+  -> edits target unstable worktree
+  -> runs target validation in unstable worktree
+  -> builds changed packages
+  -> launches unstable Fleet as a fresh process
+  -> smoke-tests the changed behavior
+  -> shuts down unstable Fleet
+  -> stable host records keep/discard/blocked
+```
+
+This preserves a stable recovery path while still testing the changed Fleet behavior in the unstable runtime.
+
+### Runtime Reload Boundary
+
+Fleet's main CLI path is package-entrypoint and `dist/*` based. It should not be treated as raw TypeScript hot reload.
+
+Known runtime facts:
+
+- the main launcher imports Fleet packages by package name;
+- relevant package `main` / `exports` entries point at `dist/*` artifacts;
+- `fleet-dev` enables dev boot mode but uses the same launcher path;
+- watch scripts rebuild output artifacts, but do not make the active process a reliable in-process TypeScript hot loader.
+
+For prompt, controller, command wiring, and carrier behavior changes, use this rule:
+
+```text
+source change -> build relevant packages -> start a fresh unstable Fleet process -> smoke test
+```
+
+Do not rely on editing `.ts` files and expecting an already-running Fleet host to observe the change.
+
 ### Practical Test Run
 
-For safe local testing, use a separate worktree and an explicit test session id:
+For safe local testing, use separate worktrees and an explicit test session id:
 
 ```bash
+# stable worktree stays clean and runs the controller host
+cd /path/to/fleet_stable
+
+# unstable worktree receives autoresearch edits
 git worktree add ../fleet_autoresearch_test feat/researcher_carrier
 cd ../fleet_autoresearch_test
 pnpm install
 ```
 
-Then run the command or direct prompt, and initially stop after Enterprise agenda plus Nimitz pre-validation.
+Then run the command or direct prompt from the stable host, and initially stop after Enterprise agenda plus Nimitz pre-validation.
 
 When testing actual execution, use one small agenda item and avoid committing or pushing during the test:
 
 ```text
 가장 작은 code_quality 항목 하나만 실행해. 커밋/푸시는 하지 말고 Sentinel 리뷰와 Nimitz post-review까지만 진행해.
 ```
+
+Target validation happens in the unstable worktree:
+
+```bash
+pnpm --filter @sbluemin/fleet-core typecheck
+pnpm --filter @sbluemin/fleet-core build
+pnpm --filter @sbluemin/fleet-harness build
+```
+
+After target validation passes, launch unstable Fleet as a fresh process and check only the changed behavior:
+
+```bash
+pnpm fleet-dev
+```
+
+For Autoresearch controller changes, a smoke check can be limited to:
+
+1. `fleet:autoresearch:briefing` injects a controller prompt.
+2. The prompt includes the expected entry/gate language.
+3. No carrier dispatch or queue mutation happens automatically.
+4. The process can be closed cleanly after the check.
 
 Check local effects with:
 
@@ -176,6 +247,18 @@ ls ~/.fleet/autoresearch/sessions
 
 Session logs currently live under `~/.fleet/autoresearch/sessions`, so multiple worktrees can share them. Use explicit session ids for tests.
 
+### Promotion Rule
+
+Promote unstable changes only after all of the following are true:
+
+1. Target validation passes in the unstable worktree.
+2. Unstable Fleet fresh-process smoke passes for the changed behavior.
+3. Sentinel review passes when code or prompt safety is affected.
+4. Nimitz post-application review accepts the result or records any unresolved closure gap.
+5. The Admiral explicitly approves commit/push or promotion.
+
+Do not promote based only on unit tests when the change affects prompts, command wiring, carrier routing, or host lifecycle.
+
 ## Verification Expectations
 
 Focused coverage should include:
@@ -186,6 +269,7 @@ Focused coverage should include:
 - harness command still collecting seed context and sending a follow-up;
 - Enterprise agenda contract wording including the canonical `evaluationAxis` definition;
 - standing-order wording for pre-execution and post-application Nimitz feedback routing;
+- stable-host / unstable-target testing documentation for runtime-sensitive Autoresearch changes;
 - existing Nimitz review metadata and session-log compatibility.
 
 Recent validation for this contract change passed:

@@ -84,10 +84,10 @@
 
 - title: `Architecture - 009 Autoresearch Controller Prompt`
 - path: `wiki/arch-009-autoresearch-controller-prompt.md`
-- tags: `architecture, autoresearch, controller-prompt, standing-order, nimitz, evaluation-axis, usage-guide, fleet-core, fleet-harness, current`
-- updated: `2026-05-19T02:27:33.620Z`
+- tags: `architecture, autoresearch, controller-prompt, standing-order, nimitz, evaluation-axis, usage-guide, testing, worktree, smoke-test, fleet-core, fleet-harness, current`
+- updated: `2026-05-19T09:47:08.867Z`
 - summary: `# Architecture - 009 Autoresearch Controller Prompt`
-- raw_source_ref: `raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-de6c680a.md`
+- raw_source_ref: `raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-3d358c5f.md`
 
 ### design-001-fleet-autoresearch
 
@@ -371,6 +371,10 @@
 
 - [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
 
+### smoke-test
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
+
 ### standing-order
 
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
@@ -385,6 +389,10 @@
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
 
+### testing
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
+
 ### usage-guide
 
 - [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
@@ -392,3 +400,7 @@
 ### workflow
 
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
+
+### worktree
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt

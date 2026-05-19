@@ -84,9 +84,9 @@ describe("autoresearch seeds", () => {
     expect(prompt).toContain("Manual orchestration only.");
     expect(prompt).toContain("Enterprise agenda request");
     expect(prompt).toContain("Nimitz pre-validation request");
+    expect(prompt).toContain("evaluationAxis is the concrete validation lens");
     expect(prompt).toContain("Admiral approval checkpoint");
-    expect(prompt).toContain("Sentinel review");
-    expect(prompt).toContain("Append-only session log guidance");
+    expect(prompt).toContain("Standing-order handoff");
     expect(prompt).toContain("Autoresearch seed briefing");
   });
 
@@ -131,10 +131,10 @@ describe("autoresearch seeds", () => {
     expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Nimitz pre-validation request"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Sentinel review"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("evaluationAxis is the concrete validation lens"), {
       deliverAs: "followUp",
     });
-    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Append-only session log guidance"), {
+    expect(sendUserMessage).toHaveBeenCalledWith(expect.stringContaining("Standing-order handoff"), {
       deliverAs: "followUp",
     });
     expect(notify).toHaveBeenCalledWith("Autoresearch seed briefing (1)을 Admiral 후속 턴에 전달했습니다.", "info");

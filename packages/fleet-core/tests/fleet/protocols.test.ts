@@ -42,13 +42,18 @@ describe("Admiral protocols", () => {
       expect(prompt).toContain("Do not auto-run the manual seed-briefing command");
       expect(prompt).toContain("Enterprise is the live runtime carrier");
       expect(prompt).toContain("require Nimitz to pre-validate");
+      expect(prompt).toContain("evaluationAxis is the concrete validation lens");
       expect(prompt).toContain("post-application review");
     }
   });
 
   it("requires Nimitz validation before autoresearch execution and closure", () => {
     expect(AUTORESEARCH_LOOP.prompt).toContain("Autoresearch seed briefing already existed in context");
-    expect(AUTORESEARCH_LOOP.prompt).toContain("Nimitz has pre-validated the agenda");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("Nimitz has returned an approved pre-validation");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("Evaluation Axis Contract");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("evaluationAxis");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("Pre-Execution Nimitz Feedback Loop");
+    expect(AUTORESEARCH_LOOP.prompt).toContain("needs_revision");
     expect(AUTORESEARCH_LOOP.prompt).toContain("\"nimitzReview\"");
     expect(AUTORESEARCH_LOOP.prompt).toContain("same agenda item entry");
     expect(AUTORESEARCH_LOOP.prompt).toContain("Pre-Closure Review");

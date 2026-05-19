@@ -1,0 +1,9 @@
+---
+id: "arch-009-autoresearch-controller-prompt-source"
+created: "2026-05-19T02:27:33.620Z"
+sourceType: "inline"
+title: "Current session Autoresearch controller feedback, implementation, validation, and usage discussion"
+tags: ["architecture", "autoresearch", "controller-prompt", "standing-order", "nimitz", "evaluation-axis", "usage-guide", "fleet-core", "fleet-harness", "current"]
+contentHash: "de6c680a"
+---
+Branch 019e1ebc-ee97-730d-988c-10ce626db83e / feat/researcher_carrier. User feedback: controller prompt and standing order duplicated workflow descriptions; Nimitz rejection feedback loop was unclear; evaluationAxis lacked a single definition and could be interpreted abstractly, from tsc error counts to broad code-quality judgment. Implemented response: reduce controller prompt to entry/gate responsibilities; make Autoresearch Loop Standing Order authoritative for per-item execution, measurement, review, post-application Nimitz review, and append-only logging; add canonical evaluationAxis definition as a static shared core constant; reuse it in controller prompt, Nimitz review prompts, Enterprise persona, role prompts, and standing order; add explicit Nimitz decision routing for approved/needs_revision/rejected/inconclusive and validated/needs_revision/rejected/inconclusive. Usage discussed: run fleet:autoresearch:briefing or ask for 자기개선, use seed briefing as advisory context, request Enterprise agenda, require Nimitz pre-validation, pause for explicit approval before execution, then follow standing order and use Nimitz post-application review before closure. Validation completed: focused core Vitest 4 files / 15 tests passed, harness autoresearch seed Vitest 1 file / 5 tests passed, fleet-core typecheck passed, fleet-core build passed, fleet-harness build passed, git diff --check passed, Sentinel code review PASS, Sentinel security/prompt-injection review PASS. No commit/push performed for this change at staging time.

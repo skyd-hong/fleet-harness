@@ -84,10 +84,10 @@
 
 - title: `Architecture - 009 Autoresearch Controller Prompt`
 - path: `wiki/arch-009-autoresearch-controller-prompt.md`
-- tags: `architecture, autoresearch, controller-prompt, orchestration, fleet-core, fleet-harness, current`
-- updated: `2026-05-18T18:11:31.535Z`
+- tags: `architecture, autoresearch, controller-prompt, standing-order, nimitz, evaluation-axis, usage-guide, fleet-core, fleet-harness, current`
+- updated: `2026-05-19T02:27:33.620Z`
 - summary: `# Architecture - 009 Autoresearch Controller Prompt`
-- raw_source_ref: `raw/2026-05-18-arch-009-autoresearch-controller-prompt-source-02e613f7.md`
+- raw_source_ref: `raw/2026-05-19-arch-009-autoresearch-controller-prompt-source-de6c680a.md`
 
 ### design-001-fleet-autoresearch
 
@@ -228,6 +228,10 @@
 - [[wiki:design-002-autoresearch-loop-architecture]] — Design - 002 Autoresearch 루프 아키텍처 확정 결정사항
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 
+### evaluation-axis
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
+
 ### fleet-action
 
 - [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
@@ -303,6 +307,7 @@
 
 - [[wiki:arch-007-autoresearch-nimitz-audit-metadata]] — Architecture - 007 Autoresearch Nimitz Audit Metadata
 - [[wiki:arch-008-autoresearch-nimitz-review-helpers]] — Architecture - 008 Autoresearch Nimitz Review Helpers
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 - [[wiki:design-003-autoresearch-score-validation-loop]] — Design - 003 Autoresearch Score Validation Loop
 - [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
@@ -311,10 +316,6 @@
 - [[wiki:guide-001-fleet-harness-overview]] — Guide - 001 fleet-harness 소개
 - [[wiki:guide-002-carrier-status]] — Guide - 002 Carrier Status 사용법
 - [[wiki:guide-003-fleet-wiki]] — Guide - 003 fleet-wiki 사용법
-
-### orchestration
-
-- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 
 ### overview
 
@@ -373,6 +374,7 @@
 ### standing-order
 
 - [[wiki:arch-005-autoresearch-loop-procedure]] — Architecture - 005 Autoresearch Loop 실행 절차 및 종료 조건
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 - [[wiki:design-004-autoresearch-standing-order-subflow]] — Design - 004 Autoresearch Standing Order Sub-flow
 
 ### system-prompt
@@ -382,6 +384,10 @@
 ### task-force
 
 - [[wiki:design-001-fleet-autoresearch]] — Design - 001 Fleet Autoresearch 자기개선 루프 설계 구상
+
+### usage-guide
+
+- [[wiki:arch-009-autoresearch-controller-prompt]] — Architecture - 009 Autoresearch Controller Prompt
 
 ### workflow
 

@@ -5,6 +5,7 @@
  * Enterprise carrier를 프레임워크에 등록합니다.
  */
 
+import { AUTORESEARCH_EVALUATION_AXIS_DEFINITION } from "../../autoresearch/nimitz-review.js";
 import { CARRIER_JOBS_SELF_CALL_HINT } from "../prompts.js";
 import type { CarrierMetadata } from "../types.js";
 
@@ -46,6 +47,7 @@ export const CARRIER_METADATA: CarrierMetadata = {
     CARRIER_JOBS_SELF_CALL_HINT,
     "Evidence first, evaluation second. Every agenda item must cite specific file paths, error counts, or behavior patterns as supporting evidence.",
     "Hard metrics over soft judgment where available: tsc error count, biome lint violations, drydock issue_count, AGENTS.md violation grep count are preferred over LLM quality assessments.",
+    `Use evaluationAxis consistently: ${AUTORESEARCH_EVALUATION_AXIS_DEFINITION}`,
     "Limit output to ≤ 5 agenda items per invocation — prioritize ruthlessly over exhaustive listing.",
     "Each item MUST include: goal, evidence, expected impact, proposed score or metric, evaluation axis, success criterion, recommended next step, and a Nimitz validation question.",
     "Do not absorb Nimitz's technical path judgment or Kirov's planning role — stop at agenda definition and hand off.",
@@ -61,7 +63,7 @@ export const CARRIER_METADATA: CarrierMetadata = {
     `    - Evidence: {구체적 파일 경로, 에러 수, 행동 패턴}\n` +
     `    - Impact: {무엇이 얼마나 개선되는가}\n` +
     `    - Score / Metric: {달성 판단에 쓸 점수 또는 메트릭}\n` +
-    `    - Evaluation axis: {무엇을 pass/fail/unknown으로 검증해야 하는가}\n` +
+    `    - Evaluation axis: {검증 렌즈 — agenda goal + score/metric or review evidence + expected direction + regression guardrail}\n` +
     `    - Success: {완료 기준 — 하드 메트릭 우선}\n` +
     `    - Next step: {권장 캐리어 + 액션}\n` +
     `    - Nimitz validation question: {사전 검증에서 답해야 할 핵심 질문}\n` +

@@ -21,8 +21,22 @@ A cross-cutting execution procedure that activates when the Admiral of the Navy 
 This procedure applies when ALL of the following hold:
 1. The Admiral of the Navy (대원수) issued a "자기개선 실행" request (Mode 2 — execute, not analysis-only).
 2. Enterprise has been dispatched and returned an improvement agenda with ≥1 item; if an Autoresearch seed briefing already existed in context, Enterprise used it as advisory input before agenda generation.
-3. Nimitz has pre-validated the agenda, proposed score/metric/evaluation axis, missing evaluation dimensions, and evidence sufficiency.
+3. Nimitz has returned an approved pre-validation for the agenda, proposed score/metric/evaluation axis, missing evaluation dimensions, and evidence sufficiency.
 4. The Admiral of the Navy (대원수) has reviewed and approved the agenda (or waived review) after that pre-validation step.
+
+### Evaluation Axis Contract
+
+${"`"}evaluationAxis${"`"} is the concrete validation lens Nimitz judges as ${"`"}pass${"`"} / ${"`"}fail${"`"} / ${"`"}unknown${"`"}: it binds the agenda goal to the score/metric or review evidence, the expected direction of change, and guardrails that prevent regressions outside the metric.
+- Good: "tsc error count decreases and no new runtime/session persistence regression is introduced."
+- Too vague: "code quality improves."
+
+### Pre-Execution Nimitz Feedback Loop
+
+Handle Nimitz pre-validation decisions before entering the per-item execution loop:
+- ${"`"}approved${"`"} → continue to the Admiral approval checkpoint.
+- ${"`"}needs_revision${"`"} → send Nimitz concerns/followUps back to Enterprise as a revision request, then run pre-validation again.
+- ${"`"}rejected${"`"} → do not execute; ask the Admiral of the Navy (대원수) whether to terminate or restart Enterprise with a revised scope.
+- ${"`"}inconclusive${"`"} → gather the missing evidence or scope clarification, then run pre-validation again; do not treat it as approval.
 
 ### Per-Item Execution Loop
 
@@ -43,7 +57,11 @@ For each agenda item in priority order:
 
 **Step 4 — Determine outcome and complete audits:**
 - Determine the provisional status for the agenda item: ${"`"}keep${"`"}, ${"`"}discard${"`"}, or ${"`"}blocked${"`"}.
-- If a Nimitz post-application review is available for this item, include it in the final agenda item record before appending the JSONL line.
+- If a Nimitz post-application review is available for this item, apply its decision before appending the JSONL line:
+  - ${"`"}validated${"`"} → record the item with the provisional status.
+  - ${"`"}needs_revision${"`"} → run the minimum follow-up needed, then request Nimitz post-review again.
+  - ${"`"}rejected${"`"} → do not record ${"`"}keep${"`"} unless the Admiral of the Navy (대원수) explicitly chooses rework over discard/block.
+  - ${"`"}inconclusive${"`"} → gather missing evidence or report an unresolved closure gap.
 - If post-application review is deferred until session closure, report the deferred review in the final report; do not append a separate validation-only JSONL line.
 
 **Step 5 — Record final agenda item entry:**

@@ -58,6 +58,9 @@ describe("gateway workflow skill asset", () => {
     expect(content).toContain("Distribution is the default.");
     expect(content).toContain("carries the burden of proof");
     expect(content).toContain("Indistinguishable never meant \"inherit\"");
+    // 입증 책임이 어디서 해소되는지 가리키지 않으면 배정 절차가 게이트와 분리되어
+    // 각각 다른 예외 집합을 갖게 된다.
+    expect(content).toContain("Gate 2 above is where that burden is discharged");
   });
 
   it("does not restore the superseded inherit-by-default rules", () => {
@@ -118,6 +121,10 @@ describe("gateway workflow skill asset", () => {
 
     expect(content).toContain("`homolineage: true`");
     expect(content).toContain("useful for moving spend, useless for independence");
+    // 독립성은 검증 대상 기준이지 이 세션 기준이 아니다. 이 구분이 빠지면 E1 —
+    // 타 계열 산출물을 Claude 계열이 검증하는 유일한 정당 사례 — 이 성립하지 않는다.
+    expect(content).toContain("Judge that against the **subject**, not against this session");
+    expect(content).toContain("silent about independence from a subject that ran elsewhere");
   });
 
   it("carries both measurements with their dates and figures", () => {
@@ -131,13 +138,86 @@ describe("gateway workflow skill asset", () => {
     expect(content).toContain("not a cache-read artifact");
   });
 
-  it("hands the surface choice back to the Orchestration Policy Standing Order", () => {
+  // 표면 선택은 Standing Order 에서 이 스킬로 이관됐다. Gate 1 이 세 표면을 모두 들고
+  // 있어야 프롬프트에 남은 트립와이어가 가리킬 대상이 존재한다.
+  it("owns the surface choice as Gate 1 with all three surfaces", () => {
     const content = skillContent();
 
-    expect(content).toContain("This skill covers that surface only, and that surface is not the default.");
-    expect(content).toContain("makes it the default for exactly that reason");
+    expect(content).toContain("## Gate 1 — Execution Surface");
+    expect(content).toContain("**One Agent**");
+    expect(content).toContain("**A named teammate**");
+    expect(content).toContain("**The staged workflow surface**");
     // 워크플로가 사는 이유는 배선이다 — 여러 모델을 한 문제에 동시에 붙이는 것을 포함한다.
     expect(content).toContain("a fleet of different models working the same problem at once");
+    // 게이트에 막히면 보고 후 대기한다. 호스트가 한 컨텍스트에서 대신 해치우지 않는다.
+    expect(content).toContain("Report the gate");
+    expect(content).toContain("Do not quietly do the work yourself in one context instead.");
+    // Standing Order 로 되돌아간 옛 문장이 남아 있으면 소유권이 두 곳으로 갈라진다.
+    expect(content).not.toContain("This skill covers that surface only");
+  });
+
+  // ultracode 는 하네스 소유 세션 옵트인이지 effort 사다리의 한 칸이 아니다. effort 로
+  // 요청하면 상류에서 신호 없이 클램프되므로, 이 구분이 문언에 남아 있어야 한다.
+  it("names the staged-surface opt-in as a harness trigger and never as an effort rung", () => {
+    const content = skillContent();
+
+    expect(content).toContain("A surface gated behind user opt-in is unavailable until that opt-in exists.");
+    expect(content).toContain("`ultracode`");
+    expect(content).toContain("That trigger belongs to the harness, not to Fleet");
+    expect(content).toContain("never a reasoning-effort rung");
+  });
+
+  // Model Pin Gate 의 핵심: 세션 자신의 allowance 는 선택이 아니라 누락으로 도달한다.
+  // 이 문장이 사라지면 미핀 실행이 다시 중립 선택처럼 읽힌다.
+  it("makes the session's own allowance the last one to spend in Gate 2", () => {
+    const content = skillContent();
+
+    expect(content).toContain("## Gate 2 — Model Pin Gate");
+    expect(content).toContain("An unpinned run is not the neutral choice");
+    expect(content).toContain(
+      "The parent session's own allowance is the last one to spend, not the first.",
+    );
+    expect(content).toContain("it can never be selected, only inherited");
+  });
+
+  // lineage(누구의 사각지대)와 allowance(누구의 구독)는 직교한다. 둘을 합치면
+  // cursor 를 통한 Claude 계열 — 정당한 spend 이전 — 이 금지되거나, 반대로 세션
+  // 모델 상속이 비용 논거로 정당화된다.
+  it("keeps the lineage and allowance axes separate and binds the rule to allowance", () => {
+    const content = skillContent();
+
+    expect(content).toContain("This axis decides independence, never cost.");
+    expect(content).toContain("This axis decides cost, never independence.");
+    expect(content).toContain("The rule below binds the allowance axis only.");
+  });
+
+  // 예외는 셋뿐이고 각각 라벨로 기록된다. E2 의 "읽히지 않는 allowance 는 고갈의
+  // 증거가 아니다"가 빠지면 조회 실패가 곧 최후의 보루 발동으로 둔갑한다.
+  it("admits exactly three labelled exceptions and closes the unreadable-allowance loophole", () => {
+    const content = skillContent();
+
+    expect(content).toContain("Three exceptions, and only these three.");
+    expect(content).toContain("**E1 — cross-lineage verification.**");
+    expect(content).toContain("**E2 — last resort.**");
+    expect(content).toContain("**E3 — empty roster.**");
+    // E1 이 무제한이면 검증 정족수가 통째로 세션 계열이 되어 독립성이 사라진다.
+    expect(content).toContain("lineage must not hold a majority of the quorum");
+    // E2 는 조회 불가를 근거로 열 수 없다.
+    expect(content).toContain("is **not** evidence of exhaustion");
+    expect(content).toContain("run one alternative identity alongside");
+    // 미측정(roleFit: null)이 네 번째 예외로 승격되면 게이트가 무력화된다.
+    expect(content).toContain("`roleFit: null` is not a fourth exception");
+    // 라벨 없는 상속과 의도된 예외는 사후에 구별되지 않는다.
+    expect(content).toContain("the `E1` / `E2` / `E3` label");
+  });
+
+  // 두 게이트는 위임 여부를 정하지 않는다. 이 봉인이 빠지면 스킬이 위임 압력으로 읽힌다.
+  it("refuses to become a delegation mandate in either direction", () => {
+    const content = skillContent();
+
+    expect(content).toContain("Neither decides *whether* to hand work off");
+    expect(content).toContain("a reason to create a run you would not otherwise have made");
+    expect(content).toContain("not a reason to absorb a run you would have made");
   });
 
   it("records that exhaustion has no status of its own", () => {
